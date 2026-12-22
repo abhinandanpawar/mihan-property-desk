@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="skyF2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E4EEF4"/>
+      <stop offset="100%" stop-color="#F8EFE2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#skyF2)"/>
+  <rect y="274" width="640" height="86" fill="#C4D1A2"/>
+  <!-- Contemporary mid-rise apartment complex -->
+  <rect x="86" y="102" width="468" height="184" rx="6" fill="#FFFFFF" stroke="#DFC0B7" stroke-width="2"/>
+  <rect x="86" y="102" width="468" height="16" rx="4" fill="#A43716"/>
+  <!-- Balcony bands -->
+  <g fill="#F4F3F0" stroke="#DFC0B7" stroke-width="1.5">
+    <rect x="108" y="138" width="128" height="32" rx="3"/><rect x="256" y="138" width="128" height="32" rx="3"/><rect x="404" y="138" width="128" height="32" rx="3"/>
+    <rect x="108" y="186" width="128" height="32" rx="3"/><rect x="256" y="186" width="128" height="32" rx="3"/><rect x="404" y="186" width="128" height="32" rx="3"/>
+  </g>
+  <g fill="#5B7888">
+    <rect x="120" y="144" width="44" height="20" rx="2"/><rect x="180" y="144" width="44" height="20" rx="2"/>
+    <rect x="268" y="144" width="44" height="20" rx="2"/><rect x="328" y="144" width="44" height="20" rx="2"/>
+    <rect x="416" y="144" width="44" height="20" rx="2"/><rect x="476" y="144" width="44" height="20" rx="2"/>
+    <rect x="120" y="192" width="44" height="20" rx="2"/><rect x="180" y="192" width="44" height="20" rx="2"/>
+    <rect x="268" y="192" width="44" height="20" rx="2"/><rect x="328" y="192" width="44" height="20" rx="2"/>
+    <rect x="416" y="192" width="44" height="20" rx="2"/><rect x="476" y="192" width="44" height="20" rx="2"/>
+  </g>
+  <!-- Stilt parking arcade -->
+  <rect x="108" y="238" width="424" height="48" rx="3" fill="#EAE6DF"/>
+  <rect x="282" y="244" width="76" height="42" fill="#3B3D3B"/>
+  <!-- Courtyard trees -->
+  <g fill="#537949">
+    <circle cx="52" cy="264" r="24"/><circle cx="590" cy="262" r="26"/>
+  </g>
+</svg>
