@@ -1,1 +1,2613 @@
-<h1>MIHAN Property Desk</h1><p>Property inquiries and listings for MIHAN, Nagpur.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post Property — MIHAN Property Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: #f9f9f7;
+      --surface-lowest: #ffffff;
+      --surface-low: #f4f4f2;
+      --surface-container: #eeeeec;
+      --surface-high: #e8e8e6;
+      --on-surface: #1a1c1b;
+      --on-surface-variant: #3f4944;
+      --outline: #6f7973;
+      --outline-variant: #bec9c2;
+      --primary: #004532;
+      --primary-container: #065f46;
+      --on-primary: #ffffff;
+      --primary-fixed: #a6f2d1;
+      --primary-fixed-soft: rgba(166, 242, 209, 0.4);
+      --on-primary-fixed: #002116;
+      --tertiary-fixed: #ffdbcb;
+      --on-tertiary-fixed-variant: #7a3000;
+      --error: #ba1a1a;
+      --error-container: #ffdad6;
+      --on-error-container: #93000a;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 12px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      color: var(--on-surface);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background-color: var(--surface-lowest);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      min-width: 0;
+    }
+
+    .brand-block {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .brand-subtitle {
+      margin: 1px 0 0;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--on-surface-variant);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-left: 8px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--on-surface);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom-color: var(--primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .draft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .draft-pill svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .draft-pill.unsaved svg {
+      color: var(--outline);
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--surface-low);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--primary-container);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-container);
+      color: var(--on-primary);
+      padding: 8px 18px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-lowest);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--primary-fixed-soft);
+    }
+
+    .free-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-fixed);
+      color: var(--on-primary-fixed);
+      text-transform: uppercase;
+    }
+
+    /* Main Layout */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 32px 48px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .primary-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-lg);
+    }
+
+    .card-padded {
+      padding: 24px;
+    }
+
+    /* Resume Draft Banner */
+    .draft-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background-color: #eef9f3;
+      border: 1px solid #8bd6b7;
+      border-radius: var(--radius-lg);
+    }
+
+    .draft-banner[hidden] {
+      display: none;
+    }
+
+    .draft-banner-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .draft-banner-icon {
+      color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .draft-banner-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-primary-fixed);
+    }
+
+    .draft-banner-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+    }
+
+    .draft-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Stepper */
+    .stepper-card {
+      padding: 16px 24px;
+    }
+
+    .stepper-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stepper-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      cursor: default;
+      color: var(--on-surface-variant);
+      border-radius: var(--radius-sm);
+    }
+
+    .stepper-btn.clickable {
+      cursor: pointer;
+    }
+
+    .stepper-btn.clickable:hover .stepper-label {
+      text-decoration: underline;
+    }
+
+    .stepper-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--surface-high);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .stepper-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .stepper-item.completed .stepper-badge {
+      background-color: var(--primary-fixed);
+      color: var(--on-primary-fixed);
+    }
+
+    .stepper-item.completed .stepper-label {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .stepper-item.active .stepper-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary);
+    }
+
+    .stepper-item.active .stepper-label {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .stepper-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--outline-variant);
+      min-width: 20px;
+      transition: background-color 150ms ease;
+    }
+
+    .stepper-line.completed {
+      background-color: var(--primary-container);
+    }
+
+    /* Form Card */
+    .form-card {
+      overflow: hidden;
+    }
+
+    .form-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step-header {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 16px;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 30px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+
+    .step-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--on-surface-variant);
+    }
+
+    .step-panel[hidden] {
+      display: none;
+    }
+
+    .step-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .required-mark {
+      color: var(--error);
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--surface-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--on-surface);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-container);
+      box-shadow: 0 0 0 1px var(--primary-container);
+    }
+
+    .form-control[aria-invalid="true"] {
+      border-color: var(--error);
+      background-color: #fffbfa;
+    }
+
+    .form-control[aria-invalid="true"]:focus {
+      box-shadow: 0 0 0 1px var(--error);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233f4944' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .input-affix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .has-prefix {
+      padding-left: 44px;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .has-suffix-md {
+      padding-right: 54px;
+    }
+
+    .has-suffix-lg {
+      padding-right: 64px;
+    }
+
+    .field-hint {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--error);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .field-error[hidden] {
+      display: none;
+    }
+
+    /* Segmented & Chip Controls */
+    .segmented-group {
+      display: inline-flex;
+      padding: 4px;
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      width: fit-content;
+    }
+
+    .segmented-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .segmented-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .segmented-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-lowest);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .chip-btn:hover {
+      background-color: var(--surface-low);
+      color: var(--on-surface);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      border-color: var(--primary-container);
+      background-color: var(--primary-fixed-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Toggle Card (WhatsApp / Corner Plot) */
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .toggle-card-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .toggle-card-desc {
+      display: block;
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background-color: var(--outline-variant);
+      border-radius: var(--radius-pill);
+      transition: background-color 150ms ease;
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background-color: var(--surface-lowest);
+      border-radius: var(--radius-pill);
+      transition: transform 150ms ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .switch input:checked + .switch-slider {
+      background-color: var(--primary-container);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(20px);
+    }
+
+    .switch input:focus-visible + .switch-slider {
+      outline: 2px solid var(--primary-container);
+      outline-offset: 2px;
+    }
+
+    /* Dynamic Schema Sections */
+    .schema-section[hidden] {
+      display: none;
+    }
+
+    .schema-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Review Summary (Step 3) */
+    .review-section {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .review-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background-color: var(--surface-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .review-section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
+    }
+
+    .review-dl {
+      margin: 0;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 20px;
+    }
+
+    .review-dl-item {
+      min-width: 0;
+    }
+
+    .review-dl-item.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .review-dt {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: 0 0 2px;
+    }
+
+    .review-dd {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+
+    .review-dd.body-text {
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .privacy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      color: var(--on-surface-variant);
+    }
+
+    .privacy-note svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Submission Receipt */
+    .receipt-box {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .receipt-box[hidden] {
+      display: none;
+    }
+
+    .receipt-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .receipt-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      background-color: var(--primary-fixed);
+      color: var(--on-primary-fixed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .receipt-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .receipt-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--on-surface-variant);
+    }
+
+    .receipt-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+    }
+
+    .receipt-meta-label {
+      display: block;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    .receipt-meta-val {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Card Footer */
+    .form-footer {
+      background-color: var(--surface-low);
+      border-top: 1px solid var(--outline-variant);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .form-footer[hidden] {
+      display: none;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    /* Sidebar Cards */
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: 14px;
+    }
+
+    .sidebar-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-draft {
+      background-color: var(--primary-fixed);
+      color: var(--on-primary-fixed);
+    }
+
+    .badge-pending {
+      background-color: var(--tertiary-fixed);
+      color: var(--on-tertiary-fixed-variant);
+      padding: 4px 8px;
+    }
+
+    .preview-summary {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .preview-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .metric-tile {
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      display: block;
+      margin-top: 3px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .preview-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--outline-variant);
+      font-size: 13px;
+      color: var(--primary);
+    }
+
+    .preview-status.muted {
+      color: var(--on-surface-variant);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--primary-container);
+      flex-shrink: 0;
+    }
+
+    .preview-status.muted .status-dot {
+      background-color: var(--outline-variant);
+    }
+
+    /* Moderated Review Queue */
+    .queue-count {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .queue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .queue-item:first-child {
+      padding-top: 0;
+    }
+
+    .queue-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .queue-item-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .queue-item-meta {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+    }
+
+    .queue-item-ref {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--outline);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      background-color: #1a1c1b;
+      color: #f1f1ef;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 12px 16px;
+      }
+      .brand-subtitle {
+        display: none;
+      }
+      .draft-pill,
+      .header-icons {
+        display: none;
+      }
+      .workspace {
+        padding: 16px 16px 36px;
+      }
+      .stepper-card {
+        padding: 12px 12px;
+      }
+      .stepper-list {
+        gap: 6px;
+      }
+      .stepper-item {
+        flex: 1;
+        min-width: 0;
+        justify-content: center;
+      }
+      .stepper-btn {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+      }
+      .stepper-label {
+        font-size: 11px;
+        line-height: 14px;
+      }
+      .stepper-line {
+        flex: 0 0 12px;
+        min-width: 12px;
+        margin-bottom: 18px;
+      }
+      .form-body,
+      .card-padded {
+        padding: 18px 16px;
+      }
+      .form-grid-2,
+      .review-dl,
+      .receipt-meta {
+        grid-template-columns: 1fr;
+      }
+      .draft-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .form-footer {
+        padding: 14px 16px;
+      }
+      .btn-primary {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="brand-block">
+          <h1 class="brand-title">MIHAN Property Desk</h1>
+          <p class="brand-subtitle">Property inquiries and listings for MIHAN, Nagpur.</p>
+        </div>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="nav-link active" href="#post-property-wizard">Listings</a>
+          <a class="nav-link" href="#live-preview-card">Inquiries</a>
+          <a class="nav-link" href="#moderated-queue-card">Review Queue</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="draft-pill unsaved" id="header-draft-status" aria-live="polite">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            <path d="m9 15 2 2 4-4"/>
+          </svg>
+          <span id="header-draft-text">Draft ready</span>
+        </div>
+
+        <div class="header-icons">
+          <button type="button" class="icon-btn" id="btn-queue-jump" aria-label="View Moderated Review Queue" title="Moderated Review Queue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-help-tip" aria-label="Listing guidelines" title="Listing guidelines">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <path d="M12 17h.01"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="header-post-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="M5 12h14"/>
+          </svg>
+          <span>Post Property</span>
+          <span class="free-tag">FREE</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace" id="post-property-wizard">
+    <div class="workspace-grid">
+      <!-- Left Column: Guided 3-Step Wizard -->
+      <section class="primary-column" aria-label="Post Property Wizard">
+        <!-- Resume Draft Banner -->
+        <div class="draft-banner" id="resume-draft-banner" role="region" aria-label="Saved draft notice" hidden>
+          <div class="draft-banner-text">
+            <svg class="draft-banner-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 7v5l4 2"/>
+            </svg>
+            <div>
+              <p class="draft-banner-title">Saved draft restored from your browser</p>
+              <p class="draft-banner-sub" id="resume-draft-meta">Pick up right where you left off or start a new listing.</p>
+            </div>
+          </div>
+          <div class="draft-banner-actions">
+            <button type="button" class="btn btn-secondary" id="btn-start-fresh">Start Fresh</button>
+            <button type="button" class="btn btn-primary" id="btn-resume-draft">Resume Draft</button>
+          </div>
+        </div>
+
+        <!-- Horizontal 3-Step Progress Indicator -->
+        <nav class="card stepper-card" aria-label="Listing submission steps">
+          <ol class="stepper-list" id="wizard-stepper">
+            <li class="stepper-item active" data-step-indicator="1">
+              <button type="button" class="stepper-btn" data-jump-step="1" aria-current="step">
+                <span class="stepper-badge" data-step-badge="1">1</span>
+                <span class="stepper-label">1. Role &amp; Contact</span>
+              </button>
+            </li>
+            <li class="stepper-line" data-step-line="1" aria-hidden="true"></li>
+            <li class="stepper-item" data-step-indicator="2">
+              <button type="button" class="stepper-btn" data-jump-step="2">
+                <span class="stepper-badge" data-step-badge="2">2</span>
+                <span class="stepper-label">2. Property Details</span>
+              </button>
+            </li>
+            <li class="stepper-line" data-step-line="2" aria-hidden="true"></li>
+            <li class="stepper-item" data-step-indicator="3">
+              <button type="button" class="stepper-btn" data-jump-step="3">
+                <span class="stepper-badge" data-step-badge="3">3</span>
+                <span class="stepper-label">3. Review &amp; Submit</span>
+              </button>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Active Wizard Form Card -->
+        <form class="card form-card" id="property-wizard-form" novalidate>
+          <!-- STEP 1: Role & Contact -->
+          <div class="form-body step-panel" id="step-panel-1" data-step-panel="1">
+            <div class="step-header">
+              <h2 class="step-title">Role &amp; Contact</h2>
+              <p class="step-desc">Tell us who is posting and how interested MIHAN buyers or tenants can reach you.</p>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label">I am a <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="chip-row" role="group" aria-label="User Role">
+                  <button type="button" class="chip-btn role-chip" data-role="Owner" aria-pressed="true">Owner</button>
+                  <button type="button" class="chip-btn role-chip" data-role="Broker" aria-pressed="false">Broker</button>
+                  <button type="button" class="chip-btn role-chip" data-role="Builder" aria-pressed="false">Builder</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Looking to <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="chip-row" role="group" aria-label="Transaction Intent">
+                  <button type="button" class="chip-btn intent-chip" data-intent="Sell" aria-pressed="true">Sell</button>
+                  <button type="button" class="chip-btn intent-chip" data-intent="Rent" aria-pressed="false">Rent</button>
+                  <button type="button" class="chip-btn intent-chip" data-intent="Lease" aria-pressed="false">Lease</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="contact-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  id="contact-name"
+                  name="contactName"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Rajesh Deshmukh"
+                  autocomplete="name"
+                  aria-describedby="error-contact-name"
+                  required
+                />
+                <p class="field-error" id="error-contact-name" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-phone">Mobile Number (India) <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="input-affix-wrap">
+                  <span class="input-prefix" aria-hidden="true">+91</span>
+                  <input
+                    id="contact-phone"
+                    name="contactPhone"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="12"
+                    class="form-control has-prefix tabular-nums"
+                    placeholder="98234 56789"
+                    autocomplete="tel-national"
+                    aria-describedby="hint-contact-phone error-contact-phone"
+                    required
+                  />
+                </div>
+                <p class="field-hint" id="hint-contact-phone">Masked publicly in the review queue until verified.</p>
+                <p class="field-error" id="error-contact-phone" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <label class="toggle-card" for="whatsapp-toggle">
+              <span>
+                <span class="toggle-card-title">WhatsApp updates &amp; buyer alerts</span>
+                <span class="toggle-card-desc">Receive moderation status and verified MIHAN inquiries on WhatsApp.</span>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="whatsapp-toggle" name="whatsappEnabled" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- STEP 2: Property Details -->
+          <div class="form-body step-panel" id="step-panel-2" data-step-panel="2" hidden>
+            <div class="step-header">
+              <h2 class="step-title">Property Details</h2>
+              <p class="step-desc">Provide accurate specifications for verification on the MIHAN Property Desk.</p>
+            </div>
+
+            <!-- Property Type Segmented Toggle -->
+            <div class="field-group">
+              <label class="field-label">Property Type <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="segmented-group" role="group" aria-label="Property Type">
+                <button type="button" class="segmented-btn type-toggle" data-type="Flat" aria-pressed="true">Flat</button>
+                <button type="button" class="segmented-btn type-toggle" data-type="Plot" aria-pressed="false">Plot</button>
+              </div>
+            </div>
+
+            <!-- Shared Sector + Dynamic Second Column -->
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="sector-select">MIHAN Sector <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="sector-select" name="sector" class="form-control" aria-describedby="error-sector-select">
+                  <option value="MIHAN Sector 11 - Residential">MIHAN Sector 11 - Residential</option>
+                  <option value="MIHAN Sector 9 - Residential">MIHAN Sector 9 - Residential</option>
+                  <option value="MIHAN Sector 7 - Residential">MIHAN Sector 7 - Residential</option>
+                  <option value="MIHAN Sector 12 - Residential">MIHAN Sector 12 - Residential</option>
+                  <option value="MIHAN SEZ - Commercial">MIHAN SEZ - Commercial</option>
+                  <option value="MIHAN Sector 4 - Industrial">MIHAN Sector 4 - Industrial</option>
+                </select>
+                <p class="field-error" id="error-sector-select" role="alert" hidden></p>
+              </div>
+
+              <!-- Flat-only: Furnishing -->
+              <div class="field-group" id="flat-furnishing-wrap">
+                <label class="field-label" for="furnishing-select">Furnishing <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="furnishing-select" name="furnishing" class="form-control">
+                  <option value="Semi-Furnished">Semi-Furnished</option>
+                  <option value="Fully Furnished">Fully Furnished</option>
+                  <option value="Unfurnished">Unfurnished</option>
+                </select>
+              </div>
+
+              <!-- Plot-only: Road Width -->
+              <div class="field-group" id="plot-road-wrap" hidden>
+                <label class="field-label" for="road-width">Road Width <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="input-affix-wrap">
+                  <input
+                    id="road-width"
+                    name="roadWidth"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-control has-suffix-md tabular-nums"
+                    placeholder="e.g. 30"
+                    aria-describedby="error-road-width"
+                  />
+                  <span class="input-suffix" aria-hidden="true">ft</span>
+                </div>
+                <p class="field-error" id="error-road-width" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <!-- Flat-only: BHK + Floor Number -->
+            <div class="schema-section" id="flat-schema-section">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label">Configuration (BHK) <span class="required-mark" aria-hidden="true">*</span></label>
+                  <div class="chip-row" role="group" aria-label="Configuration BHK">
+                    <button type="button" class="chip-btn bhk-chip" data-bhk="1 BHK" aria-pressed="false">1 BHK</button>
+                    <button type="button" class="chip-btn bhk-chip" data-bhk="2 BHK" aria-pressed="true">2 BHK</button>
+                    <button type="button" class="chip-btn bhk-chip" data-bhk="3 BHK" aria-pressed="false">3 BHK</button>
+                    <button type="button" class="chip-btn bhk-chip" data-bhk="4 BHK" aria-pressed="false">4 BHK</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="floor-number">Floor Number <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    id="floor-number"
+                    name="floorNumber"
+                    type="number"
+                    min="0"
+                    max="60"
+                    class="form-control tabular-nums"
+                    placeholder="e.g. 4 (0 for Ground)"
+                    aria-describedby="error-floor-number"
+                  />
+                  <p class="field-error" id="error-floor-number" role="alert" hidden></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plot-only: Corner Plot Flag -->
+            <div class="schema-section" id="plot-schema-section" hidden>
+              <label class="toggle-card" for="corner-plot-toggle">
+                <span>
+                  <span class="toggle-card-title">Corner Plot</span>
+                  <span class="toggle-card-desc">Mark if this MIHAN plot has road frontage on two sides.</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="corner-plot-toggle" name="cornerPlot" />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Area (Carpet Area / Plot Area) & Shared Expected Price -->
+            <div class="form-grid-2">
+              <div class="field-group" id="flat-area-wrap">
+                <label class="field-label" for="carpet-area">Carpet Area <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="input-affix-wrap">
+                  <input
+                    id="carpet-area"
+                    name="carpetArea"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-control has-suffix-lg tabular-nums"
+                    placeholder="e.g. 1,180"
+                    aria-describedby="error-carpet-area"
+                  />
+                  <span class="input-suffix" aria-hidden="true">sq ft</span>
+                </div>
+                <p class="field-error" id="error-carpet-area" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group" id="plot-area-wrap" hidden>
+                <label class="field-label" for="plot-area">Plot Area <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="input-affix-wrap">
+                  <input
+                    id="plot-area"
+                    name="plotArea"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-control has-suffix-lg tabular-nums"
+                    placeholder="e.g. 1,500"
+                    aria-describedby="error-plot-area"
+                  />
+                  <span class="input-suffix" aria-hidden="true">sq ft</span>
+                </div>
+                <p class="field-error" id="error-plot-area" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="expected-price">Expected Price <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="input-affix-wrap">
+                  <input
+                    id="expected-price"
+                    name="expectedPrice"
+                    type="text"
+                    inputmode="decimal"
+                    class="form-control has-suffix-md tabular-nums"
+                    placeholder="e.g. 54,00,000"
+                    aria-describedby="error-expected-price"
+                  />
+                  <span class="input-suffix" aria-hidden="true">INR</span>
+                </div>
+                <p class="field-error" id="error-expected-price" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <!-- Shared Short Description -->
+            <div class="field-group">
+              <label class="field-label" for="property-description">Short Description <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea
+                id="property-description"
+                name="description"
+                rows="3"
+                class="form-control"
+                placeholder="e.g. East-facing 2 BHK flat in MIHAN Sector 11 with covered parking, modular kitchen, and 24/7 water supply. Walking distance to AIIMS Nagpur and Metro station."
+                aria-describedby="hint-description error-property-description"
+              ></textarea>
+              <p class="field-hint" id="hint-description">Keep it factual—mention facing, parking, and proximity to MIHAN landmarks.</p>
+              <p class="field-error" id="error-property-description" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- STEP 3: Review & Submit -->
+          <div class="form-body step-panel" id="step-panel-3" data-step-panel="3" hidden>
+            <div class="step-header">
+              <h2 class="step-title">Review &amp; Submit</h2>
+              <p class="step-desc">Verify your listing details before sending to the MIHAN Property Desk moderation queue.</p>
+            </div>
+
+            <div class="review-section">
+              <div class="review-section-head">
+                <h3 class="review-section-title">1. Role &amp; Contact</h3>
+                <button type="button" class="btn btn-ghost" data-edit-step="1">Edit</button>
+              </div>
+              <dl class="review-dl" id="review-contact-dl"></dl>
+            </div>
+
+            <div class="review-section">
+              <div class="review-section-head">
+                <h3 class="review-section-title">2. Property Details</h3>
+                <button type="button" class="btn btn-ghost" data-edit-step="2">Edit</button>
+              </div>
+              <dl class="review-dl" id="review-property-dl"></dl>
+            </div>
+
+            <div class="privacy-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>
+                Your listing will enter the <strong>Moderated Review Queue</strong> with <strong>Pending Review</strong> status.
+                Your full phone number will be masked as <strong class="tabular-nums" id="review-masked-phone">+91 98*** **000</strong> on public preview cards until an admin approves the listing.
+              </span>
+            </div>
+          </div>
+
+          <!-- SUBMISSION RECEIPT -->
+          <div class="receipt-box" id="submission-receipt" hidden>
+            <div class="receipt-head">
+              <div class="receipt-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="receipt-title">Listing Submitted for Review</h2>
+                <p class="receipt-sub">Your property has been added to the local Moderated Review Queue and your draft has been cleared.</p>
+              </div>
+            </div>
+
+            <div class="receipt-meta">
+              <div>
+                <span class="receipt-meta-label">Reference ID</span>
+                <span class="receipt-meta-val tabular-nums" id="receipt-ref-id">MPD-2026-0001</span>
+              </div>
+              <div>
+                <span class="receipt-meta-label">Moderation Status</span>
+                <span class="receipt-meta-val"><span class="badge badge-pending">Pending Review</span></span>
+              </div>
+              <div>
+                <span class="receipt-meta-label">Public Contact Preview</span>
+                <span class="receipt-meta-val tabular-nums" id="receipt-masked-phone">+91 98*** **000</span>
+              </div>
+            </div>
+
+            <div class="review-section">
+              <div class="review-section-head">
+                <h3 class="review-section-title">Submitted Listing Summary</h3>
+              </div>
+              <dl class="review-dl" id="receipt-summary-dl"></dl>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="btn-post-another">Post Another Property</button>
+            </div>
+          </div>
+
+          <!-- Card Footer Bar -->
+          <div class="form-footer" id="wizard-footer">
+            <button type="button" class="btn btn-secondary" id="btn-back" hidden>Back</button>
+            <div class="footer-right">
+              <button type="button" class="btn btn-secondary" id="btn-save-draft">Save Draft</button>
+              <button type="button" class="btn btn-primary" id="btn-next">
+                <span id="btn-next-label">Continue to Property Details</span>
+                <svg id="btn-next-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Sidebar: Live Listing Preview & Moderated Review Queue -->
+      <aside class="sidebar-column" aria-label="Listing preview and moderation queue">
+        <!-- Live Listing Preview -->
+        <div class="card card-padded" id="live-preview-card">
+          <div class="sidebar-head">
+            <h2 class="sidebar-title">Live Listing Preview</h2>
+            <span class="badge badge-draft" id="preview-badge">Draft</span>
+          </div>
+
+          <p class="preview-summary" id="preview-summary">
+            Owner · Sell · 2 BHK Flat · MIHAN Sector 11 · Price TBD
+          </p>
+
+          <div class="preview-metrics">
+            <div class="metric-tile">
+              <span class="metric-label" id="preview-metric-1-label">Carpet Area</span>
+              <span class="metric-value tabular-nums" id="preview-metric-1-value">—</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label" id="preview-metric-2-label">Furnishing</span>
+              <span class="metric-value" id="preview-metric-2-value">Semi-Furnished</span>
+            </div>
+          </div>
+
+          <div class="preview-status" id="preview-whatsapp-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="preview-whatsapp-text">WhatsApp updates enabled</span>
+          </div>
+        </div>
+
+        <!-- Moderated Review Queue -->
+        <div class="card card-padded" id="moderated-queue-card">
+          <div class="sidebar-head">
+            <h2 class="sidebar-title">Moderated Review Queue</h2>
+            <span class="queue-count tabular-nums" id="queue-count">2 local</span>
+          </div>
+
+          <ul class="queue-list" id="queue-list" aria-live="polite"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DRAFT_STORAGE_KEY = 'mihan_property_desk_draft_v1';
+      const QUEUE_STORAGE_KEY = 'mihan_property_desk_queue_v1';
+
+      const SEED_QUEUE = [
+        {
+          id: 'MPD-2026-1042',
+          title: '3 BHK Flat · MIHAN Sector 9',
+          maskedPhone: '+91 98*** **412',
+          status: 'Pending Review',
+          role: 'Owner',
+          intent: 'Sell',
+          createdAt: '2026-12-20T09:15:00.000Z'
+        },
+        {
+          id: 'MPD-2026-1038',
+          title: 'Residential Plot · MIHAN Sector 11',
+          maskedPhone: '+91 94*** **809',
+          status: 'Pending Review',
+          role: 'Broker',
+          intent: 'Sell',
+          createdAt: '2026-12-19T14:40:00.000Z'
+        }
+      ];
+
+      function createDefaultData() {
+        return {
+          role: 'Owner',
+          intent: 'Sell',
+          contactName: '',
+          contactPhone: '',
+          whatsappEnabled: true,
+          propertyType: 'Flat',
+          sector: 'MIHAN Sector 11 - Residential',
+          bhk: '2 BHK',
+          carpetArea: '',
+          floorNumber: '',
+          furnishing: 'Semi-Furnished',
+          plotArea: '',
+          roadWidth: '',
+          cornerPlot: false,
+          expectedPrice: '',
+          description: ''
+        };
+      }
+
+      let currentStep = 1;
+      let showingReceipt = false;
+      let hasUserEdited = false;
+      let formData = createDefaultData();
+      let reviewQueue = loadQueue();
+      let toastTimer = null;
+
+      // DOM elements
+      const headerDraftStatus = document.getElementById('header-draft-status');
+      const headerDraftText = document.getElementById('header-draft-text');
+      const headerPostCta = document.getElementById('header-post-cta');
+      const resumeBanner = document.getElementById('resume-draft-banner');
+      const resumeMeta = document.getElementById('resume-draft-meta');
+      const btnStartFresh = document.getElementById('btn-start-fresh');
+      const btnResumeDraft = document.getElementById('btn-resume-draft');
+
+      const stepPanels = {
+        1: document.getElementById('step-panel-1'),
+        2: document.getElementById('step-panel-2'),
+        3: document.getElementById('step-panel-3')
+      };
+      const receiptBox = document.getElementById('submission-receipt');
+      const wizardFooter = document.getElementById('wizard-footer');
+      const btnBack = document.getElementById('btn-back');
+      const btnSaveDraft = document.getElementById('btn-save-draft');
+      const btnNext = document.getElementById('btn-next');
+      const btnNextLabel = document.getElementById('btn-next-label');
+      const btnNextIcon = document.getElementById('btn-next-icon');
+      const btnPostAnother = document.getElementById('btn-post-another');
+
+      // Inputs
+      const contactNameInput = document.getElementById('contact-name');
+      const contactPhoneInput = document.getElementById('contact-phone');
+      const whatsappToggle = document.getElementById('whatsapp-toggle');
+      const sectorSelect = document.getElementById('sector-select');
+      const furnishingSelect = document.getElementById('furnishing-select');
+      const floorNumberInput = document.getElementById('floor-number');
+      const carpetAreaInput = document.getElementById('carpet-area');
+      const plotAreaInput = document.getElementById('plot-area');
+      const roadWidthInput = document.getElementById('road-width');
+      const cornerPlotToggle = document.getElementById('corner-plot-toggle');
+      const expectedPriceInput = document.getElementById('expected-price');
+      const descriptionInput = document.getElementById('property-description');
+
+      // Dynamic schema wrappers
+      const flatFurnishingWrap = document.getElementById('flat-furnishing-wrap');
+      const plotRoadWrap = document.getElementById('plot-road-wrap');
+      const flatSchemaSection = document.getElementById('flat-schema-section');
+      const plotSchemaSection = document.getElementById('plot-schema-section');
+      const flatAreaWrap = document.getElementById('flat-area-wrap');
+      const plotAreaWrap = document.getElementById('plot-area-wrap');
+
+      // Preview & Queue DOM
+      const previewBadge = document.getElementById('preview-badge');
+      const previewSummary = document.getElementById('preview-summary');
+      const previewM1Label = document.getElementById('preview-metric-1-label');
+      const previewM1Value = document.getElementById('preview-metric-1-value');
+      const previewM2Label = document.getElementById('preview-metric-2-label');
+      const previewM2Value = document.getElementById('preview-metric-2-value');
+      const previewWhatsappStatus = document.getElementById('preview-whatsapp-status');
+      const previewWhatsappText = document.getElementById('preview-whatsapp-text');
+      const queueCountEl = document.getElementById('queue-count');
+      const queueListEl = document.getElementById('queue-list');
+      const toastEl = document.getElementById('toast');
+
+      // Utilities
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('visible');
+        }, 2800);
+      }
+
+      function normalizePhoneDigits(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (digits.length === 12 && digits.startsWith('91')) {
+          return digits.slice(2);
+        }
+        return digits;
+      }
+
+      function isValidIndianMobile(raw) {
+        const digits = normalizePhoneDigits(raw);
+        return /^[6-9]\d{9}$/.test(digits);
+      }
+
+      function maskIndianPhone(raw) {
+        const digits = normalizePhoneDigits(raw);
+        if (digits.length !== 10) return '+91 ** *** ****';
+        return `+91 ${digits.slice(0, 2)}*** **${digits.slice(7)}`;
+      }
+
+      function parsePositiveNumber(raw) {
+        const cleaned = String(raw || '').replace(/,/g, '').trim();
+        if (!cleaned) return NaN;
+        const val = Number(cleaned);
+        return Number.isFinite(val) ? val : NaN;
+      }
+
+      function formatNumberIndian(num) {
+        if (!Number.isFinite(num) || num <= 0) return '—';
+        return num.toLocaleString('en-IN');
+      }
+
+      function formatPriceCompact(raw) {
+        const num = parsePositiveNumber(raw);
+        if (!Number.isFinite(num) || num <= 0) return 'Price TBD';
+        if (num >= 10000000) {
+          const cr = num / 10000000;
+          return `₹${Number.isInteger(cr) ? cr : cr.toFixed(2).replace(/\.?0+$/, '')} Cr`;
+        }
+        if (num >= 100000) {
+          const lakh = num / 100000;
+          return `${Number.isInteger(lakh) ? lakh : lakh.toFixed(1).replace(/\.0$/, '')} Lakh`;
+        }
+        return `₹${num.toLocaleString('en-IN')}`;
+      }
+
+      function shortSectorName(sector) {
+        return String(sector || '').split(' - ')[0] || 'MIHAN';
+      }
+
+      function generateReferenceId() {
+        const year = new Date().getFullYear();
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        return `MPD-${year}-${rand}`;
+      }
+
+      // Storage helpers
+      function loadQueue() {
+        try {
+          const raw = localStorage.getItem(QUEUE_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+        return SEED_QUEUE.slice();
+      }
+
+      function saveQueue() {
+        try {
+          localStorage.setItem(QUEUE_STORAGE_KEY, JSON.stringify(reviewQueue));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function saveDraft(explicitToast) {
+        hasUserEdited = true;
+        const payload = {
+          step: currentStep,
+          data: formData,
+          updatedAt: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+          headerDraftStatus.classList.remove('unsaved');
+          headerDraftText.textContent = 'Local Draft Saved';
+          if (explicitToast) {
+            showToast('Draft saved locally in your browser.');
+          }
+        } catch (err) {
+          if (explicitToast) {
+            showToast('Unable to save draft to browser storage.');
+          }
+        }
+      }
+
+      function clearDraft() {
+        try {
+          localStorage.removeItem(DRAFT_STORAGE_KEY);
+        } catch (err) {
+          // Ignore
+        }
+        hasUserEdited = false;
+        headerDraftStatus.classList.add('unsaved');
+        headerDraftText.textContent = 'Draft ready';
+      }
+
+      function loadDraftFromStorage() {
+        try {
+          const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || !parsed.data) return null;
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // Validation helpers
+      function setFieldError(inputEl, errorId, message) {
+        const errEl = document.getElementById(errorId);
+        if (message) {
+          if (inputEl) inputEl.setAttribute('aria-invalid', 'true');
+          if (errEl) {
+            errEl.textContent = message;
+            errEl.hidden = false;
+          }
+        } else {
+          if (inputEl) inputEl.removeAttribute('aria-invalid');
+          if (errEl) {
+            errEl.textContent = '';
+            errEl.hidden = true;
+          }
+        }
+      }
+
+      function clearAllErrors() {
+        const pairs = [
+          [contactNameInput, 'error-contact-name'],
+          [contactPhoneInput, 'error-contact-phone'],
+          [sectorSelect, 'error-sector-select'],
+          [floorNumberInput, 'error-floor-number'],
+          [carpetAreaInput, 'error-carpet-area'],
+          [plotAreaInput, 'error-plot-area'],
+          [roadWidthInput, 'error-road-width'],
+          [expectedPriceInput, 'error-expected-price'],
+          [descriptionInput, 'error-property-description']
+        ];
+        pairs.forEach(([input, id]) => setFieldError(input, id, ''));
+      }
+
+      function validateStep1() {
+        let firstInvalid = null;
+
+        const name = formData.contactName.trim();
+        if (name.length < 2) {
+          setFieldError(contactNameInput, 'error-contact-name', 'Please enter your full name (at least 2 characters).');
+          firstInvalid = firstInvalid || contactNameInput;
+        } else {
+          setFieldError(contactNameInput, 'error-contact-name', '');
+        }
+
+        if (!isValidIndianMobile(formData.contactPhone)) {
+          setFieldError(contactPhoneInput, 'error-contact-phone', 'Enter a valid 10-digit Indian mobile number starting with 6–9.');
+          firstInvalid = firstInvalid || contactPhoneInput;
+        } else {
+          setFieldError(contactPhoneInput, 'error-contact-phone', '');
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function validateStep2() {
+        let firstInvalid = null;
+
+        if (!formData.sector) {
+          setFieldError(sectorSelect, 'error-sector-select', 'Please select a MIHAN sector.');
+          firstInvalid = firstInvalid || sectorSelect;
+        } else {
+          setFieldError(sectorSelect, 'error-sector-select', '');
+        }
+
+        if (formData.propertyType === 'Flat') {
+          setFieldError(plotAreaInput, 'error-plot-area', '');
+          setFieldError(roadWidthInput, 'error-road-width', '');
+
+          const floorRaw = String(formData.floorNumber).trim();
+          const floorNum = Number(floorRaw);
+          if (floorRaw === '' || !Number.isInteger(floorNum) || floorNum < 0 || floorNum > 60) {
+            setFieldError(floorNumberInput, 'error-floor-number', 'Enter a valid floor number (0 for Ground up to 60).');
+            firstInvalid = firstInvalid || floorNumberInput;
+          } else {
+            setFieldError(floorNumberInput, 'error-floor-number', '');
+          }
+
+          const carpet = parsePositiveNumber(formData.carpetArea);
+          if (!Number.isFinite(carpet) || carpet <= 0) {
+            setFieldError(carpetAreaInput, 'error-carpet-area', 'Enter a positive carpet area in sq ft.');
+            firstInvalid = firstInvalid || carpetAreaInput;
+          } else {
+            setFieldError(carpetAreaInput, 'error-carpet-area', '');
+          }
+        } else {
+          setFieldError(floorNumberInput, 'error-floor-number', '');
+          setFieldError(carpetAreaInput, 'error-carpet-area', '');
+
+          const road = parsePositiveNumber(formData.roadWidth);
+          if (!Number.isFinite(road) || road <= 0) {
+            setFieldError(roadWidthInput, 'error-road-width', 'Enter a positive road width in ft (e.g. 30).');
+            firstInvalid = firstInvalid || roadWidthInput;
+          } else {
+            setFieldError(roadWidthInput, 'error-road-width', '');
+          }
+
+          const plotArea = parsePositiveNumber(formData.plotArea);
+          if (!Number.isFinite(plotArea) || plotArea <= 0) {
+            setFieldError(plotAreaInput, 'error-plot-area', 'Enter a positive plot area in sq ft.');
+            firstInvalid = firstInvalid || plotAreaInput;
+          } else {
+            setFieldError(plotAreaInput, 'error-plot-area', '');
+          }
+        }
+
+        const price = parsePositiveNumber(formData.expectedPrice);
+        if (!Number.isFinite(price) || price <= 0) {
+          setFieldError(expectedPriceInput, 'error-expected-price', 'Enter a positive expected price in INR.');
+          firstInvalid = firstInvalid || expectedPriceInput;
+        } else {
+          setFieldError(expectedPriceInput, 'error-expected-price', '');
+        }
+
+        if (formData.description.trim().length < 10) {
+          setFieldError(descriptionInput, 'error-property-description', 'Add a short description (at least 10 characters).');
+          firstInvalid = firstInvalid || descriptionInput;
+        } else {
+          setFieldError(descriptionInput, 'error-property-description', '');
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return false;
+        }
+        return true;
+      }
+
+      // Rendering functions
+      function syncInputsFromState() {
+        document.querySelectorAll('.role-chip').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.role === formData.role));
+        });
+        document.querySelectorAll('.intent-chip').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.intent === formData.intent));
+        });
+        document.querySelectorAll('.type-toggle').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.type === formData.propertyType));
+        });
+        document.querySelectorAll('.bhk-chip').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.bhk === formData.bhk));
+        });
+
+        contactNameInput.value = formData.contactName;
+        contactPhoneInput.value = formData.contactPhone;
+        whatsappToggle.checked = Boolean(formData.whatsappEnabled);
+        sectorSelect.value = formData.sector;
+        furnishingSelect.value = formData.furnishing;
+        floorNumberInput.value = formData.floorNumber;
+        carpetAreaInput.value = formData.carpetArea;
+        plotAreaInput.value = formData.plotArea;
+        roadWidthInput.value = formData.roadWidth;
+        cornerPlotToggle.checked = Boolean(formData.cornerPlot);
+        expectedPriceInput.value = formData.expectedPrice;
+        descriptionInput.value = formData.description;
+
+        renderPropertyTypeSchema();
+      }
+
+      function renderPropertyTypeSchema() {
+        const isFlat = formData.propertyType === 'Flat';
+        flatFurnishingWrap.hidden = !isFlat;
+        flatSchemaSection.hidden = !isFlat;
+        flatAreaWrap.hidden = !isFlat;
+
+        plotRoadWrap.hidden = isFlat;
+        plotSchemaSection.hidden = isFlat;
+        plotAreaWrap.hidden = isFlat;
+      }
+
+      function renderStepper() {
+        const checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+        [1, 2, 3].forEach((step) => {
+          const item = document.querySelector(`[data-step-indicator="${step}"]`);
+          const badge = document.querySelector(`[data-step-badge="${step}"]`);
+          const btn = item.querySelector('.stepper-btn');
+
+          item.classList.remove('completed', 'active');
+          btn.classList.remove('clickable');
+          btn.removeAttribute('aria-current');
+
+          if (showingReceipt || step < currentStep) {
+            item.classList.add('completed');
+            badge.innerHTML = checkSvg;
+            if (!showingReceipt) {
+              btn.classList.add('clickable');
+            }
+          } else if (step === currentStep) {
+            item.classList.add('active');
+            badge.textContent = String(step);
+            btn.setAttribute('aria-current', 'step');
+          } else {
+            badge.textContent = String(step);
+          }
+        });
+
+        [1, 2].forEach((lineIdx) => {
+          const line = document.querySelector(`[data-step-line="${lineIdx}"]`);
+          line.classList.toggle('completed', showingReceipt || currentStep > lineIdx);
+        });
+      }
+
+      function createReviewRow(dt, dd, options) {
+        const div = document.createElement('div');
+        div.className = 'review-dl-item' + (options && options.fullWidth ? ' full-width' : '');
+        const dtEl = document.createElement('dt');
+        dtEl.className = 'review-dt';
+        dtEl.textContent = dt;
+        const ddEl = document.createElement('dd');
+        ddEl.className = 'review-dd' + (options && options.tabular ? ' tabular-nums' : '') + (options && options.body ? ' body-text' : '');
+        ddEl.textContent = dd;
+        div.appendChild(dtEl);
+        div.appendChild(ddEl);
+        return div;
+      }
+
+      function renderReviewStep() {
+        const contactDl = document.getElementById('review-contact-dl');
+        const propDl = document.getElementById('review-property-dl');
+        contactDl.innerHTML = '';
+        propDl.innerHTML = '';
+
+        const digits = normalizePhoneDigits(formData.contactPhone);
+        const formattedPhone = digits.length === 10 ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : formData.contactPhone;
+
+        contactDl.appendChild(createReviewRow('Role & Intent', `${formData.role} · ${formData.intent}`));
+        contactDl.appendChild(createReviewRow('Contact Name', formData.contactName.trim()));
+        contactDl.appendChild(createReviewRow('Mobile Number', formattedPhone, { tabular: true }));
+        contactDl.appendChild(createReviewRow('WhatsApp Updates', formData.whatsappEnabled ? 'Enabled' : 'Disabled'));
+
+        const priceNum = parsePositiveNumber(formData.expectedPrice);
+        const priceDisplay = Number.isFinite(priceNum) && priceNum > 0
+          ? `₹${formatNumberIndian(priceNum)} (${formatPriceCompact(formData.expectedPrice)})`
+          : '—';
+
+        propDl.appendChild(createReviewRow('Property Type', formData.propertyType));
+        propDl.appendChild(createReviewRow('MIHAN Sector', formData.sector));
+
+        if (formData.propertyType === 'Flat') {
+          propDl.appendChild(createReviewRow('Configuration', formData.bhk));
+          propDl.appendChild(createReviewRow('Carpet Area', `${formatNumberIndian(parsePositiveNumber(formData.carpetArea))} sq ft`, { tabular: true }));
+          propDl.appendChild(createReviewRow('Floor Number', String(formData.floorNumber) === '0' ? 'Ground Floor (0)' : `Floor ${formData.floorNumber}`, { tabular: true }));
+          propDl.appendChild(createReviewRow('Furnishing', formData.furnishing));
+        } else {
+          propDl.appendChild(createReviewRow('Plot Area', `${formatNumberIndian(parsePositiveNumber(formData.plotArea))} sq ft`, { tabular: true }));
+          propDl.appendChild(createReviewRow('Road Width', `${formatNumberIndian(parsePositiveNumber(formData.roadWidth))} ft`, { tabular: true }));
+          propDl.appendChild(createReviewRow('Corner Plot', formData.cornerPlot ? 'Yes (two-side open)' : 'No'));
+        }
+
+        propDl.appendChild(createReviewRow('Expected Price', priceDisplay, { tabular: true }));
+        propDl.appendChild(createReviewRow('Short Description', formData.description.trim(), { fullWidth: true, body: true }));
+
+        document.getElementById('review-masked-phone').textContent = maskIndianPhone(formData.contactPhone);
+      }
+
+      function renderStepVisibility() {
+        [1, 2, 3].forEach((step) => {
+          stepPanels[step].hidden = showingReceipt || currentStep !== step;
+        });
+        receiptBox.hidden = !showingReceipt;
+        wizardFooter.hidden = showingReceipt;
+
+        if (!showingReceipt) {
+          btnBack.hidden = currentStep === 1;
+          if (currentStep === 1) {
+            btnNextLabel.textContent = 'Continue to Property Details';
+            btnNextIcon.hidden = false;
+          } else if (currentStep === 2) {
+            btnNextLabel.textContent = 'Continue to Review';
+            btnNextIcon.hidden = false;
+          } else {
+            btnNextLabel.textContent = 'Submit for Review';
+            btnNextIcon.hidden = true;
+            renderReviewStep();
+          }
+        }
+
+        renderStepper();
+      }
+
+      function renderLivePreview() {
+        const sectorShort = shortSectorName(formData.sector);
+        const typeLabel = formData.propertyType === 'Flat' ? `${formData.bhk} Flat` : 'Residential Plot';
+        const priceLabel = formatPriceCompact(formData.expectedPrice);
+
+        previewSummary.textContent = `${formData.role} · ${formData.intent} · ${typeLabel} · ${sectorShort} · ${priceLabel}`;
+
+        if (formData.propertyType === 'Flat') {
+          const areaVal = parsePositiveNumber(formData.carpetArea);
+          previewM1Label.textContent = 'Carpet Area';
+          previewM1Value.textContent = Number.isFinite(areaVal) && areaVal > 0 ? `${formatNumberIndian(areaVal)} sq ft` : '—';
+          previewM2Label.textContent = 'Furnishing';
+          previewM2Value.textContent = formData.furnishing;
+        } else {
+          const plotVal = parsePositiveNumber(formData.plotArea);
+          const roadVal = parsePositiveNumber(formData.roadWidth);
+          previewM1Label.textContent = 'Plot Area';
+          previewM1Value.textContent = Number.isFinite(plotVal) && plotVal > 0 ? `${formatNumberIndian(plotVal)} sq ft` : '—';
+          previewM2Label.textContent = 'Road Width';
+          const roadStr = Number.isFinite(roadVal) && roadVal > 0 ? `${formatNumberIndian(roadVal)} ft` : '—';
+          previewM2Value.textContent = formData.cornerPlot ? `${roadStr} · Corner` : roadStr;
+        }
+
+        previewWhatsappStatus.classList.toggle('muted', !formData.whatsappEnabled);
+        previewWhatsappText.textContent = formData.whatsappEnabled
+          ? 'WhatsApp updates enabled'
+          : 'WhatsApp updates disabled';
+
+        if (showingReceipt) {
+          previewBadge.textContent = 'Submitted';
+        } else {
+          previewBadge.textContent = 'Draft';
+        }
+      }
+
+      function renderReviewQueue() {
+        queueCountEl.textContent = `${reviewQueue.length} local`;
+        queueListEl.innerHTML = '';
+
+        reviewQueue.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'queue-item';
+
+          const info = document.createElement('div');
+          const title = document.createElement('p');
+          title.className = 'queue-item-title';
+          title.textContent = item.title;
+
+          const phone = document.createElement('p');
+          phone.className = 'queue-item-meta tabular-nums';
+          phone.textContent = item.maskedPhone;
+
+          info.appendChild(title);
+          info.appendChild(phone);
+
+          if (item.id) {
+            const ref = document.createElement('p');
+            ref.className = 'queue-item-ref tabular-nums';
+            ref.textContent = `Ref: ${item.id}`;
+            info.appendChild(ref);
+          }
+
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-pending';
+          badge.textContent = item.status || 'Pending Review';
+
+          li.appendChild(info);
+          li.appendChild(badge);
+          queueListEl.appendChild(li);
+        });
+      }
+
+      function handleSubmitListing() {
+        if (!validateStep1()) {
+          currentStep = 1;
+          renderStepVisibility();
+          return;
+        }
+        if (!validateStep2()) {
+          currentStep = 2;
+          renderStepVisibility();
+          return;
+        }
+
+        const refId = generateReferenceId();
+        const maskedPhone = maskIndianPhone(formData.contactPhone);
+        const sectorShort = shortSectorName(formData.sector);
+        const typeTitle = formData.propertyType === 'Flat'
+          ? `${formData.bhk} Flat · ${sectorShort}`
+          : `Residential Plot · ${sectorShort}`;
+
+        const submission = {
+          id: refId,
+          title: typeTitle,
+          maskedPhone: maskedPhone,
+          status: 'Pending Review',
+          role: formData.role,
+          intent: formData.intent,
+          propertyType: formData.propertyType,
+          sector: formData.sector,
+          priceCompact: formatPriceCompact(formData.expectedPrice),
+          createdAt: new Date().toISOString()
+        };
+
+        reviewQueue.unshift(submission);
+        saveQueue();
+        renderReviewQueue();
+
+        // Populate receipt
+        document.getElementById('receipt-ref-id').textContent = refId;
+        document.getElementById('receipt-masked-phone').textContent = maskedPhone;
+
+        const summaryDl = document.getElementById('receipt-summary-dl');
+        summaryDl.innerHTML = '';
+        summaryDl.appendChild(createReviewRow('Listing', typeTitle));
+        summaryDl.appendChild(createReviewRow('Role & Intent', `${formData.role} · ${formData.intent}`));
+        summaryDl.appendChild(createReviewRow('Expected Price', `₹${formatNumberIndian(parsePositiveNumber(formData.expectedPrice))}`, { tabular: true }));
+        if (formData.propertyType === 'Flat') {
+          summaryDl.appendChild(createReviewRow('Specifications', `${formatNumberIndian(parsePositiveNumber(formData.carpetArea))} sq ft · Floor ${formData.floorNumber} · ${formData.furnishing}`));
+        } else {
+          summaryDl.appendChild(createReviewRow('Specifications', `${formatNumberIndian(parsePositiveNumber(formData.plotArea))} sq ft · ${formatNumberIndian(parsePositiveNumber(formData.roadWidth))} ft road${formData.cornerPlot ? ' · Corner Plot' : ''}`));
+        }
+
+        clearDraft();
+        resumeBanner.hidden = true;
+        showingReceipt = true;
+        renderStepVisibility();
+        renderLivePreview();
+        showToast(`Listing ${refId} added to Moderated Review Queue.`);
+      }
+
+      function resetToFreshListing() {
+        clearDraft();
+        clearAllErrors();
+        formData = createDefaultData();
+        currentStep = 1;
+        showingReceipt = false;
+        resumeBanner.hidden = true;
+        syncInputsFromState();
+        renderStepVisibility();
+        renderLivePreview();
+      }
+
+      // Event bindings
+      function onFieldChange(saveNow) {
+        renderLivePreview();
+        if (saveNow !== false) {
+          saveDraft(false);
+        }
+      }
+
+      document.querySelectorAll('.role-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          formData.role = btn.dataset.role;
+          document.querySelectorAll('.role-chip').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          onFieldChange();
+        });
+      });
+
+      document.querySelectorAll('.intent-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          formData.intent = btn.dataset.intent;
+          document.querySelectorAll('.intent-chip').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          onFieldChange();
+        });
+      });
+
+      document.querySelectorAll('.type-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          formData.propertyType = btn.dataset.type;
+          document.querySelectorAll('.type-toggle').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          renderPropertyTypeSchema();
+          onFieldChange();
+        });
+      });
+
+      document.querySelectorAll('.bhk-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          formData.bhk = btn.dataset.bhk;
+          document.querySelectorAll('.bhk-chip').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          onFieldChange();
+        });
+      });
+
+      contactNameInput.addEventListener('input', (e) => {
+        formData.contactName = e.target.value;
+        if (formData.contactName.trim().length >= 2) {
+          setFieldError(contactNameInput, 'error-contact-name', '');
+        }
+        onFieldChange();
+      });
+
+      contactPhoneInput.addEventListener('input', (e) => {
+        formData.contactPhone = e.target.value;
+        if (isValidIndianMobile(formData.contactPhone)) {
+          setFieldError(contactPhoneInput, 'error-contact-phone', '');
+        }
+        onFieldChange();
+      });
+
+      whatsappToggle.addEventListener('change', (e) => {
+        formData.whatsappEnabled = e.target.checked;
+        onFieldChange();
+      });
+
+      sectorSelect.addEventListener('change', (e) => {
+        formData.sector = e.target.value;
+        setFieldError(sectorSelect, 'error-sector-select', '');
+        onFieldChange();
+      });
+
+      furnishingSelect.addEventListener('change', (e) => {
+        formData.furnishing = e.target.value;
+        onFieldChange();
+      });
+
+      floorNumberInput.addEventListener('input', (e) => {
+        formData.floorNumber = e.target.value;
+        const val = Number(String(formData.floorNumber).trim());
+        if (String(formData.floorNumber).trim() !== '' && Number.isInteger(val) && val >= 0 && val <= 60) {
+          setFieldError(floorNumberInput, 'error-floor-number', '');
+        }
+        onFieldChange();
+      });
+
+      carpetAreaInput.addEventListener('input', (e) => {
+        formData.carpetArea = e.target.value;
+        if (parsePositiveNumber(formData.carpetArea) > 0) {
+          setFieldError(carpetAreaInput, 'error-carpet-area', '');
+        }
+        onFieldChange();
+      });
+
+      plotAreaInput.addEventListener('input', (e) => {
+        formData.plotArea = e.target.value;
+        if (parsePositiveNumber(formData.plotArea) > 0) {
+          setFieldError(plotAreaInput, 'error-plot-area', '');
+        }
+        onFieldChange();
+      });
+
+      roadWidthInput.addEventListener('input', (e) => {
+        formData.roadWidth = e.target.value;
+        if (parsePositiveNumber(formData.roadWidth) > 0) {
+          setFieldError(roadWidthInput, 'error-road-width', '');
+        }
+        onFieldChange();
+      });
+
+      cornerPlotToggle.addEventListener('change', (e) => {
+        formData.cornerPlot = e.target.checked;
+        onFieldChange();
+      });
+
+      expectedPriceInput.addEventListener('input', (e) => {
+        formData.expectedPrice = e.target.value;
+        if (parsePositiveNumber(formData.expectedPrice) > 0) {
+          setFieldError(expectedPriceInput, 'error-expected-price', '');
+        }
+        onFieldChange();
+      });
+
+      descriptionInput.addEventListener('input', (e) => {
+        formData.description = e.target.value;
+        if (formData.description.trim().length >= 10) {
+          setFieldError(descriptionInput, 'error-property-description', '');
+        }
+        onFieldChange();
+      });
+
+      // Step navigation
+      btnNext.addEventListener('click', () => {
+        if (currentStep === 1) {
+          if (!validateStep1()) return;
+          currentStep = 2;
+          saveDraft(false);
+          renderStepVisibility();
+        } else if (currentStep === 2) {
+          if (!validateStep2()) return;
+          currentStep = 3;
+          saveDraft(false);
+          renderStepVisibility();
+        } else {
+          handleSubmitListing();
+        }
+      });
+
+      btnBack.addEventListener('click', () => {
+        if (currentStep > 1) {
+          currentStep -= 1;
+          if (hasUserEdited) saveDraft(false);
+          renderStepVisibility();
+        }
+      });
+
+      btnSaveDraft.addEventListener('click', () => {
+        saveDraft(true);
+      });
+
+      document.querySelectorAll('[data-jump-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (showingReceipt) return;
+          const target = Number(btn.dataset.jumpStep);
+          if (target < currentStep) {
+            currentStep = target;
+            if (hasUserEdited) saveDraft(false);
+            renderStepVisibility();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-edit-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.editStep);
+          currentStep = target;
+          if (hasUserEdited) saveDraft(false);
+          renderStepVisibility();
+        });
+      });
+
+      btnPostAnother.addEventListener('click', () => {
+        resetToFreshListing();
+        contactNameInput.focus();
+      });
+
+      headerPostCta.addEventListener('click', () => {
+        if (showingReceipt) {
+          resetToFreshListing();
+        }
+        document.getElementById('post-property-wizard').scrollIntoView({ behavior: 'smooth' });
+        if (currentStep === 1) {
+          contactNameInput.focus();
+        }
+      });
+
+      btnStartFresh.addEventListener('click', () => {
+        resetToFreshListing();
+        showToast('Draft cleared. Starting a fresh listing.');
+      });
+
+      btnResumeDraft.addEventListener('click', () => {
+        resumeBanner.hidden = true;
+        showToast(`Resumed draft at Step ${currentStep}.`);
+      });
+
+      document.getElementById('btn-queue-jump').addEventListener('click', () => {
+        document.getElementById('moderated-queue-card').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-help-tip').addEventListener('click', () => {
+        showToast('Fill Steps 1–3 to submit a MIHAN Flat or Plot. Drafts auto-save locally.');
+      });
+
+      // Prevent native form submit on Enter key
+      document.getElementById('property-wizard-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        btnNext.click();
+      });
+
+      // Initialize from localStorage
+      const savedDraft = loadDraftFromStorage();
+      if (savedDraft) {
+        formData = Object.assign(createDefaultData(), savedDraft.data);
+        currentStep = [1, 2, 3].includes(savedDraft.step) ? savedDraft.step : 1;
+        hasUserEdited = true;
+        headerDraftStatus.classList.remove('unsaved');
+        headerDraftText.textContent = 'Local Draft Saved';
+
+        const stepNames = { 1: 'Step 1 (Role & Contact)', 2: 'Step 2 (Property Details)', 3: 'Step 3 (Review & Submit)' };
+        resumeMeta.textContent = `Restored ${stepNames[currentStep]} with your last saved entries.`;
+        resumeBanner.hidden = false;
+      }
+
+      syncInputsFromState();
+      renderStepVisibility();
+      renderLivePreview();
+      renderReviewQueue();
+    })();
+  </script>
+</body>
+</html>
