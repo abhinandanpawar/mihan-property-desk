@@ -1,1 +1,293 @@
-<h1>MIHAN Property Desk</h1><p>Property inquiries and listings for MIHAN, Nagpur.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse, filter, and compare residential, commercial, plot, and warehouse properties for Buy and Rent in MIHAN, Nagpur." />
+  <title>MIHAN Property Desk — Property Inquiries and Listings for MIHAN, Nagpur</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand-title" aria-label="MIHAN Property Desk Home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <h1>MIHAN Property Desk</h1>
+        </a>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-location">MIHAN, Nagpur</span>
+      </div>
+      <div class="header-actions">
+        <p class="header-tagline">Property inquiries and listings for MIHAN, Nagpur.</p>
+        <button type="button" class="btn btn-secondary" id="open-inquiry-btn">
+          Submit Inquiry
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter & Control Bar -->
+  <section class="filter-bar" aria-label="Property catalog filters">
+    <div class="container filter-bar-inner">
+      <div class="filter-controls-primary">
+        <!-- Transaction Type Segmented Control -->
+        <div class="segmented-control" role="group" aria-label="Transaction Type">
+          <button type="button" class="txn-btn is-active" data-txn="All" aria-pressed="true">All</button>
+          <button type="button" class="txn-btn" data-txn="Buy" aria-pressed="false">Buy</button>
+          <button type="button" class="txn-btn" data-txn="Rent" aria-pressed="false">Rent</button>
+        </div>
+
+        <!-- Category Filter -->
+        <label class="sr-only" for="filter-category">Property Category</label>
+        <select id="filter-category" class="control-select" aria-label="Property Category">
+          <option value="All">All Categories</option>
+          <option value="Residential">Residential</option>
+          <option value="Commercial">Commercial</option>
+          <option value="Plot">Plot</option>
+          <option value="Warehouse">Warehouse</option>
+        </select>
+
+        <!-- MIHAN Zone Filter -->
+        <label class="sr-only" for="filter-zone">MIHAN Zone</label>
+        <select id="filter-zone" class="control-select" aria-label="MIHAN Zone">
+          <option value="All">All Zones</option>
+          <option value="MIHAN SEZ">MIHAN SEZ</option>
+          <option value="MIHAN Non-SEZ">MIHAN Non-SEZ</option>
+          <option value="Wardha Road">Wardha Road</option>
+          <option value="Khapri">Khapri</option>
+        </select>
+
+        <!-- Budget Filter -->
+        <label class="sr-only" for="filter-budget">Budget Range</label>
+        <select id="filter-budget" class="control-select" aria-label="Budget Range">
+          <option value="All">Any Budget</option>
+        </select>
+
+        <!-- Keyword Search -->
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.452 4.391l3.328 3.329a.75.75 0 1 1-1.06 1.06l-3.329-3.328A7 7 0 0 1 2 9Z" fill="currentColor" />
+          </svg>
+          <label class="sr-only" for="filter-search">Search properties by keyword</label>
+          <input
+            id="filter-search"
+            class="control-input"
+            type="search"
+            placeholder="Search title, locality, landmark..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="filter-controls-secondary">
+        <div class="sort-group">
+          <label for="filter-sort" class="sort-label">Sort:</label>
+          <select id="filter-sort" class="control-select" aria-label="Sort properties">
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="area-desc">Area: Largest</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-link" id="reset-filters-btn">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main id="top" class="site-main">
+    <div class="container workspace" id="workspace">
+      <!-- Catalog Column -->
+      <section class="catalog-column" aria-label="Property listings">
+        <div class="catalog-status-bar">
+          <p class="status-count" id="status-line" aria-live="polite">
+            Loading properties in MIHAN, Nagpur…
+          </p>
+          <p class="status-meta" id="active-filter-summary"></p>
+        </div>
+
+        <!-- Property Card Grid -->
+        <div class="property-grid" id="property-grid" role="list"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="empty-state" role="status">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              <path d="M8.5 11h5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="empty-state-title">No properties match your active filters</h2>
+          <p class="empty-state-copy">
+            Try widening your budget range, clearing the search keyword, or resetting all filters to view the full MIHAN catalog.
+          </p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">
+            Reset All Filters
+          </button>
+        </div>
+
+        <!-- Load Error State -->
+        <div class="empty-state hidden" id="error-state" role="alert">
+          <h2 class="empty-state-title">Unable to load property catalog</h2>
+          <p class="empty-state-copy" id="error-state-copy">
+            Could not fetch <code>data/listings.json</code>. Please check your connection and try again.
+          </p>
+          <button type="button" class="btn btn-primary" id="retry-load-btn">
+            Retry Loading
+          </button>
+        </div>
+      </section>
+
+      <!-- Detail Panel Backdrop (mobile) -->
+      <div class="panel-backdrop hidden" id="detail-backdrop" aria-hidden="true"></div>
+
+      <!-- Property Detail Panel -->
+      <aside
+        class="detail-panel hidden"
+        id="detail-panel"
+        aria-label="Selected property details"
+        aria-hidden="true"
+      >
+        <div class="detail-header">
+          <div class="detail-heading-group">
+            <div class="detail-badges" id="detail-badges"></div>
+            <h2 class="detail-title" id="detail-title"></h2>
+            <p class="detail-locality" id="detail-locality"></p>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            id="close-detail-btn"
+            aria-label="Close property details"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l10 10M15 5 5 15" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-summary-strip">
+            <div>
+              <span class="detail-price tabular-nums" id="detail-price"></span>
+              <span class="detail-area tabular-nums" id="detail-area"></span>
+            </div>
+            <span class="status-pill" id="detail-possession"></span>
+          </div>
+
+          <div class="detail-meta-grid">
+            <div class="meta-box">
+              <span class="meta-label">MIHAN Zone</span>
+              <span class="meta-value" id="detail-zone"></span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Transaction</span>
+              <span class="meta-value" id="detail-transaction"></span>
+            </div>
+          </div>
+
+          <p class="detail-description" id="detail-description"></p>
+
+          <section class="detail-section">
+            <h3 class="detail-section-title">Specifications</h3>
+            <dl class="spec-list" id="detail-specs"></dl>
+          </section>
+
+          <section class="detail-section">
+            <h3 class="detail-section-title">Key Highlights</h3>
+            <ul class="highlight-list" id="detail-highlights"></ul>
+          </section>
+
+          <section class="detail-section">
+            <h3 class="detail-section-title">Location &amp; Connectivity</h3>
+            <p class="detail-location-notes" id="detail-location-notes"></p>
+          </section>
+
+          <section class="detail-section detail-contact-card">
+            <h3 class="detail-section-title">Direct Inquiry Desk</h3>
+            <p class="contact-advisor" id="detail-advisor"></p>
+            <div class="contact-links" id="detail-contact-links"></div>
+          </section>
+        </div>
+
+        <div class="detail-footer">
+          <button type="button" class="btn btn-primary btn-block" id="inquire-now-btn">
+            Inquire Now
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>MIHAN Property Desk · Static catalog for MIHAN SEZ, Non-SEZ, Wardha Road &amp; Khapri, Nagpur.</p>
+      <p id="catalog-updated-meta">Data source: <code>data/listings.json</code></p>
+    </div>
+  </footer>
+
+  <!-- Inquiry Modal -->
+  <div
+    class="modal-backdrop hidden"
+    id="inquiry-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="inquiry-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="inquiry-modal-title" class="modal-title">Submit Property Inquiry</h2>
+        <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Close inquiry dialog">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 5l10 10M15 5 5 15" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="inquiry-form" class="inquiry-form">
+        <div class="form-field">
+          <label for="modal-property-input" class="form-label">Property / Requirement</label>
+          <input id="modal-property-input" name="property" type="text" class="form-input" required />
+        </div>
+        <div class="form-field">
+          <label for="modal-name-input" class="form-label">Your Name</label>
+          <input id="modal-name-input" name="name" type="text" class="form-input" placeholder="Enter full name" required />
+        </div>
+        <div class="form-field">
+          <label for="modal-contact-input" class="form-label">Phone or Email</label>
+          <input id="modal-contact-input" name="contact" type="text" class="form-input" placeholder="+91 98XXX XXXXX or email" required />
+        </div>
+        <div class="form-field">
+          <label for="modal-notes-input" class="form-label">Notes (optional)</label>
+          <textarea id="modal-notes-input" name="notes" rows="2" class="form-input" placeholder="Preferred visit time or budget notes"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Inquiry</button>
+        </div>
+      </form>
+
+      <div class="inquiry-success hidden" id="inquiry-success" role="status">
+        <h3>Inquiry Prepared</h3>
+        <p id="inquiry-success-copy">
+          Thank you. Your inquiry for MIHAN Property Desk has been recorded for advisor follow-up.
+        </p>
+        <div class="modal-actions">
+          <a id="inquiry-mailto-link" class="btn btn-secondary" href="#">Open in Email App</a>
+          <button type="button" class="btn btn-primary" id="done-modal-btn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
