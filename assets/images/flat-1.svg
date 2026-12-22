@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="skyF1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFECF4"/>
+      <stop offset="100%" stop-color="#FAF3E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#skyF1)"/>
+  <rect y="276" width="640" height="84" fill="#B8C894"/>
+  <rect y="304" width="640" height="56" fill="#E3DDD0"/>
+  <!-- Modern residential apartment towers -->
+  <rect x="110" y="64" width="186" height="226" rx="4" fill="#FAF9F6" stroke="#DFC0B7" stroke-width="2"/>
+  <rect x="320" y="92" width="198" height="198" rx="4" fill="#F4F3F0" stroke="#DFC0B7" stroke-width="2"/>
+  <!-- Terracotta architectural accent fins -->
+  <rect x="110" y="64" width="16" height="226" fill="#A43716"/>
+  <rect x="502" y="92" width="16" height="198" fill="#C54F2C"/>
+  <!-- Windows & balconies Tower 1 -->
+  <g fill="#5C7A8C">
+    <rect x="142" y="84" width="44" height="24" rx="2"/><rect x="204" y="84" width="68" height="24" rx="2"/>
+    <rect x="142" y="124" width="44" height="24" rx="2"/><rect x="204" y="124" width="68" height="24" rx="2"/>
+    <rect x="142" y="164" width="44" height="24" rx="2"/><rect x="204" y="164" width="68" height="24" rx="2"/>
+    <rect x="142" y="204" width="44" height="24" rx="2"/><rect x="204" y="204" width="68" height="24" rx="2"/>
+  </g>
+  <!-- Windows Tower 2 -->
+  <g fill="#6B8696">
+    <rect x="342" y="112" width="60" height="22" rx="2"/><rect x="420" y="112" width="60" height="22" rx="2"/>
+    <rect x="342" y="150" width="60" height="22" rx="2"/><rect x="420" y="150" width="60" height="22" rx="2"/>
+    <rect x="342" y="188" width="60" height="22" rx="2"/><rect x="420" y="188" width="60" height="22" rx="2"/>
+    <rect x="342" y="226" width="60" height="22" rx="2"/><rect x="420" y="226" width="60" height="22" rx="2"/>
+  </g>
+  <!-- Lobby -->
+  <rect x="172" y="250" width="64" height="40" fill="#2F312F"/>
+  <!-- Trees -->
+  <g fill="#4E7346">
+    <circle cx="70" cy="272" r="24"/><circle cx="568" cy="270" r="26"/><circle cx="308" cy="278" r="18"/>
+  </g>
+</svg>

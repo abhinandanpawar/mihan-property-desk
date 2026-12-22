@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE9F0"/>
+      <stop offset="100%" stop-color="#F7EFE4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky3)"/>
+  <rect y="196" width="640" height="164" fill="#DDD6C5"/>
+  <!-- Gated township entrance arch -->
+  <rect x="210" y="138" width="220" height="22" rx="4" fill="#A43716"/>
+  <rect x="224" y="160" width="24" height="58" fill="#FAF9F6" stroke="#DFC0B7" stroke-width="2"/>
+  <rect x="392" y="160" width="24" height="58" fill="#FAF9F6" stroke="#DFC0B7" stroke-width="2"/>
+  <rect x="272" y="145" width="96" height="8" rx="3" fill="#FFDBD1"/>
+  <!-- Paved boulevard -->
+  <polygon points="248,218 392,218 520,360 120,360" fill="#6D7074"/>
+  <!-- Green plots on sides -->
+  <polygon points="16,222 224,222 104,348 0,348" fill="#AFC387" stroke="#8B716A" stroke-width="1.5"/>
+  <polygon points="416,222 624,222 640,348 536,348" fill="#B8CA92" stroke="#8B716A" stroke-width="1.5"/>
+  <!-- Landscaping -->
+  <g fill="#4E7346">
+    <circle cx="176" cy="196" r="20"/><circle cx="144" cy="204" r="15"/>
+    <circle cx="464" cy="196" r="20"/><circle cx="498" cy="204" r="15"/>
+  </g>
+</svg>
