@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E3EEF2"/>
+      <stop offset="100%" stop-color="#FBF3E6"/>
+    </linearGradient>
+    <linearGradient id="lawn2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BED09A"/>
+      <stop offset="100%" stop-color="#9CB36E"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky2)"/>
+  <circle cx="530" cy="76" r="32" fill="#FCE5BE" opacity="0.8"/>
+  <!-- Background campus silhouettes -->
+  <rect x="44" y="144" width="110" height="48" rx="3" fill="#D5D2CA"/>
+  <rect x="172" y="130" width="84" height="62" rx="3" fill="#CAC8C2"/>
+  <rect x="420" y="140" width="96" height="52" rx="3" fill="#D0CEC8"/>
+  <rect x="530" y="128" width="70" height="64" rx="3" fill="#C7C6C0"/>
+  <!-- Ground -->
+  <rect y="192" width="640" height="168" fill="#E8DFCD"/>
+  <!-- Corner road junction -->
+  <polygon points="0,256 640,214 640,262 0,318" fill="#63676B"/>
+  <polygon points="348,192 406,192 504,360 416,360" fill="#5A5E62"/>
+  <!-- Corner Plot parcel -->
+  <polygon points="62,202 332,202 366,264 26,286" fill="url(#lawn2)" stroke="#A43716" stroke-width="2.5"/>
+  <!-- Avenue trees & streetlamps -->
+  <g fill="#4F7445">
+    <circle cx="88" cy="184" r="16"/><circle cx="136" cy="186" r="14"/>
+    <circle cx="298" cy="184" r="15"/><circle cx="446" cy="184" r="16"/>
+    <circle cx="566" cy="180" r="18"/>
+  </g>
+  <g stroke="#58423C" stroke-width="2">
+    <line x1="336" y1="154" x2="336" y2="206"/>
+    <line x1="418" y1="162" x2="418" y2="210"/>
+  </g>
+  <circle cx="336" cy="152" r="4" fill="#F8D28C"/>
+  <circle cx="418" cy="160" r="4" fill="#F8D28C"/>
+</svg>

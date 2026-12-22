@@ -1,1 +1,896 @@
-<h1>MIHAN Property Desk</h1><p>Property inquiries and listings for MIHAN, Nagpur.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIHAN Property Desk — Verified Listings, MahaRERA &amp; Inquiries in MIHAN, Nagpur</title>
+  <meta name="description" content="Explore MahaRERA-verified and resale plots, flats, villas, and commercial properties in MIHAN, Nagpur. Filter by locality, budget, BHK, compare ₹/sqft benchmarks, book site visits, or post your property free." />
+  <meta property="og:title" content="MIHAN Property Desk — MIHAN, Nagpur" />
+  <meta property="og:description" content="Search, filter, shortlist, and inquire on residential plots, apartments, villas, and commercial spaces in MIHAN, Nagpur." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abhinandanpawar.github.io/mihan-property-desk/" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a class="brand-link" href="./" id="brand-reset-link">
+          <span class="brand-title">MIHAN Property Desk</span>
+          <span class="brand-subtitle">MIHAN, Nagpur · Maharashtra</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-link is-active" data-view-nav="listings" aria-current="page">Listings</button>
+          <button type="button" class="nav-link" data-view-nav="post">
+            <span>Post Property</span>
+            <span class="free-tag">FREE</span>
+          </button>
+          <button type="button" class="nav-link" data-view-nav="queue">
+            <span>Review Queue</span>
+            <span class="nav-count tabular-nums" id="nav-queue-count">2</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="shortlist-trigger" id="shortlist-btn" aria-haspopup="dialog" aria-controls="shortlist-drawer">
+          <svg class="icon-heart" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span>Shortlist (<span class="tabular-nums" id="shortlist-count">0</span>)</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="header-callback-btn"
+          data-inquiry-trigger
+          data-intent="callback"
+          data-property-id="general-mihan"
+          data-property-title="General MIHAN Property Inquiry"
+          data-property-locality="MIHAN, Nagpur"
+          data-property-price=""
+        >
+          Request Callback
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content" class="site-main" tabindex="-1">
+
+    <!-- ==================== VIEW 1: LISTINGS CATALOG ==================== -->
+    <div id="view-listings" data-view-panel="listings">
+      <!-- Sticky Search & Multi-Facet Filter Bar -->
+      <section class="filter-bar" aria-label="Search and property filters">
+        <div class="container filter-bar-inner">
+          <!-- Row 1: Intent Toggle + Keyword Search -->
+          <div class="filter-row-search">
+            <div class="intent-toggle" role="group" aria-label="Property Intent">
+              <button type="button" class="intent-btn is-active" data-intent="buy" aria-pressed="true">Buy</button>
+              <button type="button" class="intent-btn" data-intent="rent" aria-pressed="false">Rent</button>
+            </div>
+
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <label for="search-input" class="sr-only">Search MIHAN localities, landmarks, or project names</label>
+              <input
+                id="search-input"
+                class="search-input"
+                type="search"
+                autocomplete="off"
+                placeholder="Search MIHAN SEZ, Khapri, Jamtha, AIIMS, or project name..."
+              />
+              <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search query" hidden>×</button>
+            </div>
+          </div>
+
+          <!-- Row 2: Property Type Tabs -->
+          <div class="type-tabs" role="tablist" aria-label="Property Type">
+            <button type="button" role="tab" class="type-tab is-active" data-type="all" aria-selected="true">
+              All (<span class="tabular-nums" data-count-for="all">0</span>)
+            </button>
+            <button type="button" role="tab" class="type-tab" data-type="plots" aria-selected="false">
+              Plots (<span class="tabular-nums" data-count-for="plots">0</span>)
+            </button>
+            <button type="button" role="tab" class="type-tab" data-type="flats" aria-selected="false">
+              Flats (<span class="tabular-nums" data-count-for="flats">0</span>)
+            </button>
+            <button type="button" role="tab" class="type-tab" data-type="villas" aria-selected="false">
+              Villas (<span class="tabular-nums" data-count-for="villas">0</span>)
+            </button>
+            <button type="button" role="tab" class="type-tab" data-type="commercial" aria-selected="false">
+              Commercial (<span class="tabular-nums" data-count-for="commercial">0</span>)
+            </button>
+          </div>
+
+          <!-- Row 3: Compact Facet Dropdown Filters -->
+          <div class="facet-row">
+            <!-- Locality -->
+            <div class="dropdown-wrap">
+              <button type="button" class="facet-btn" id="btn-locality" aria-expanded="false" aria-controls="popover-locality">
+                <span id="label-locality">Locality</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="popover" id="popover-locality" role="region" aria-label="Filter by Locality" hidden>
+                <p class="popover-title">MIHAN Localities</p>
+                <div class="popover-list" id="locality-options"></div>
+                <div class="popover-footer">
+                  <button type="button" class="text-btn" data-clear-facet="localities">Clear</button>
+                  <button type="button" class="primary-btn-sm" data-close-popover>Done</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget -->
+            <div class="dropdown-wrap">
+              <button type="button" class="facet-btn" id="btn-budget" aria-expanded="false" aria-controls="popover-budget">
+                <span id="label-budget">Budget</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="popover" id="popover-budget" role="region" aria-label="Filter by Budget" hidden>
+                <p class="popover-title" id="budget-popover-title">Budget Band</p>
+                <div class="radio-pill-grid" id="budget-options"></div>
+                <div class="popover-footer">
+                  <button type="button" class="text-btn" data-clear-facet="budget">Clear</button>
+                  <button type="button" class="primary-btn-sm" data-close-popover>Done</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- BHK -->
+            <div class="dropdown-wrap">
+              <button type="button" class="facet-btn" id="btn-bhk" aria-expanded="false" aria-controls="popover-bhk">
+                <span id="label-bhk">BHK</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="popover" id="popover-bhk" role="region" aria-label="Filter by BHK" hidden>
+                <p class="popover-title">Configuration (BHK)</p>
+                <p class="popover-note">Applies to Flats and Villas.</p>
+                <div class="radio-pill-grid" id="bhk-options"></div>
+                <div class="popover-footer">
+                  <button type="button" class="text-btn" data-clear-facet="bhk">Clear</button>
+                  <button type="button" class="primary-btn-sm" data-close-popover>Done</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Possession -->
+            <div class="dropdown-wrap">
+              <button type="button" class="facet-btn" id="btn-possession" aria-expanded="false" aria-controls="popover-possession">
+                <span id="label-possession">Possession</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="popover" id="popover-possession" role="region" aria-label="Filter by Possession Status" hidden>
+                <p class="popover-title">Possession Status</p>
+                <div class="radio-pill-grid" id="possession-options"></div>
+                <div class="popover-footer">
+                  <button type="button" class="text-btn" data-clear-facet="possession">Clear</button>
+                  <button type="button" class="primary-btn-sm" data-close-popover>Done</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- More Filters (Furnishing, Parking, RERA) -->
+            <div class="dropdown-wrap">
+              <button type="button" class="facet-btn" id="btn-more" aria-expanded="false" aria-controls="popover-more">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                  <line x1="1" y1="14" x2="7" y2="14"></line>
+                  <line x1="9" y1="8" x2="15" y2="8"></line>
+                  <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+                <span id="label-more">More Filters</span>
+              </button>
+              <div class="popover" id="popover-more" role="region" aria-label="More Filters" hidden>
+                <p class="popover-title">Furnishing</p>
+                <div class="radio-pill-grid" id="furnishing-options"></div>
+                <div class="popover-divider"></div>
+                <p class="popover-title">Amenities &amp; Compliance</p>
+                <div class="popover-list">
+                  <label class="check-option">
+                    <input type="checkbox" id="filter-parking" />
+                    <span>Parking Available</span>
+                  </label>
+                  <label class="check-option">
+                    <input type="checkbox" id="filter-rera" />
+                    <span>RERA Verified Only</span>
+                  </label>
+                </div>
+                <div class="popover-footer">
+                  <button type="button" class="text-btn" data-clear-facet="more">Clear</button>
+                  <button type="button" class="primary-btn-sm" data-close-popover>Done</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Body -->
+      <div class="container catalog-body">
+        <!-- Corridor Benchmark Strip -->
+        <div class="benchmark-banner" aria-label="MIHAN corridor price benchmarks">
+          <span class="benchmark-tag">MIHAN Benchmarks</span>
+          <span class="benchmark-text tabular-nums" id="corridor-benchmark-summary">
+            MIHAN Plots: ₹35.4 Lac – ₹1.38 Cr | Flats Avg: ₹4,591/sqft
+          </span>
+        </div>
+
+        <!-- Active Filter Summary Strip -->
+        <div class="summary-strip">
+          <div class="summary-left">
+            <h1 class="results-heading" id="results-heading" aria-live="polite">Loading MIHAN, Nagpur catalog...</h1>
+            <div class="chips-group" id="active-chips" aria-label="Active filters"></div>
+            <button type="button" class="clear-all-btn" id="clear-all-btn" hidden>Clear All</button>
+          </div>
+
+          <div class="sort-control">
+            <div class="sort-select-wrap">
+              <label for="sort-select" class="sort-select-label">Sort by:</label>
+              <select id="sort-select" class="sort-select" aria-label="Sort listings">
+                <option value="relevance">Relevance</option>
+                <option value="price_asc">Price Low to High</option>
+                <option value="price_desc">Price High to Low</option>
+                <option value="area_desc">Area (Largest First)</option>
+                <option value="newest">Newest</option>
+              </select>
+              <span class="sort-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listing Grid -->
+        <div class="property-grid" id="property-grid" aria-label="Property listings"></div>
+
+        <!-- Empty-State Recovery Panel -->
+        <section class="empty-state" id="empty-state" aria-live="polite" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h2 class="empty-title">No MIHAN listings match your current filters</h2>
+          <p class="empty-desc">Try relaxing one of the active filters below or reset to browse the full MIHAN, Nagpur catalog.</p>
+          <div class="empty-active-filters" id="empty-active-filters"></div>
+          <div class="empty-actions">
+            <div class="empty-suggestions" id="empty-suggestions"></div>
+            <button type="button" class="btn btn-primary" id="empty-clear-all-btn">Clear All Filters</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: POST PROPERTY FREE WIZARD ==================== -->
+    <section id="view-post-property" class="container workspace-section" data-view-panel="post" aria-label="Post Property Free Wizard" hidden>
+      <div class="workspace-header">
+        <div>
+          <h1 class="workspace-title">Post Your MIHAN Property <span class="free-tag free-tag--lg">FREE</span></h1>
+          <p class="workspace-subtitle">Guided 3-step listing wizard with automatic browser draft saving and phone-masked moderation review.</p>
+        </div>
+        <div class="draft-pill unsaved" id="wizard-draft-status" aria-live="polite">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            <path d="m9 15 2 2 4-4" />
+          </svg>
+          <span id="wizard-draft-text">Draft ready</span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Column: Guided 3-Step Wizard -->
+        <div class="primary-column">
+          <!-- Resume Draft Banner -->
+          <div class="draft-banner" id="resume-draft-banner" role="region" aria-label="Saved draft notice" hidden>
+            <div class="draft-banner-text">
+              <svg class="draft-banner-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l4 2" />
+              </svg>
+              <div>
+                <p class="draft-banner-title">Saved draft restored from your browser</p>
+                <p class="draft-banner-sub" id="resume-draft-meta">Pick up right where you left off or start a new listing.</p>
+              </div>
+            </div>
+            <div class="draft-banner-actions">
+              <button type="button" class="btn btn-secondary" id="btn-start-fresh">Start Fresh</button>
+              <button type="button" class="btn btn-primary" id="btn-resume-draft">Resume Draft</button>
+            </div>
+          </div>
+
+          <!-- Horizontal 3-Step Progress Indicator -->
+          <nav class="card stepper-card" aria-label="Listing submission steps">
+            <ol class="stepper-list" id="wizard-stepper">
+              <li class="stepper-item active" data-step-indicator="1">
+                <button type="button" class="stepper-btn" data-jump-step="1" aria-current="step">
+                  <span class="stepper-badge" data-step-badge="1">1</span>
+                  <span class="stepper-label">1. Role &amp; Contact</span>
+                </button>
+              </li>
+              <li class="stepper-line" data-step-line="1" aria-hidden="true"></li>
+              <li class="stepper-item" data-step-indicator="2">
+                <button type="button" class="stepper-btn" data-jump-step="2">
+                  <span class="stepper-badge" data-step-badge="2">2</span>
+                  <span class="stepper-label">2. Property Details</span>
+                </button>
+              </li>
+              <li class="stepper-line" data-step-line="2" aria-hidden="true"></li>
+              <li class="stepper-item" data-step-indicator="3">
+                <button type="button" class="stepper-btn" data-jump-step="3">
+                  <span class="stepper-badge" data-step-badge="3">3</span>
+                  <span class="stepper-label">3. Review &amp; Submit</span>
+                </button>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- Active Wizard Form Card -->
+          <form class="card form-card" id="property-wizard-form" novalidate>
+            <!-- STEP 1: Role & Contact -->
+            <div class="form-body step-panel" id="step-panel-1" data-step-panel="1">
+              <div class="step-header">
+                <h2 class="step-title">Role &amp; Contact</h2>
+                <p class="step-desc">Tell us who is posting and how interested MIHAN buyers or tenants can reach you.</p>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <span class="field-label">I am a <span class="required-mark" aria-hidden="true">*</span></span>
+                  <div class="chip-row" role="group" aria-label="User Role">
+                    <button type="button" class="chip-btn role-chip" data-role="Owner" aria-pressed="true">Owner</button>
+                    <button type="button" class="chip-btn role-chip" data-role="Broker" aria-pressed="false">Broker</button>
+                    <button type="button" class="chip-btn role-chip" data-role="Builder" aria-pressed="false">Builder</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label">Looking to <span class="required-mark" aria-hidden="true">*</span></span>
+                  <div class="chip-row" role="group" aria-label="Transaction Intent">
+                    <button type="button" class="chip-btn intent-chip" data-wizard-intent="Sell" aria-pressed="true">Sell</button>
+                    <button type="button" class="chip-btn intent-chip" data-wizard-intent="Rent" aria-pressed="false">Rent</button>
+                    <button type="button" class="chip-btn intent-chip" data-wizard-intent="Lease" aria-pressed="false">Lease</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="wiz-contact-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input id="wiz-contact-name" name="contactName" type="text" class="form-control" placeholder="e.g. Rajesh Deshmukh" autocomplete="name" aria-describedby="error-wiz-contact-name" required />
+                  <p class="field-error" id="error-wiz-contact-name" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="wiz-contact-phone">Mobile Number (India) <span class="required-mark" aria-hidden="true">*</span></label>
+                  <div class="input-affix-wrap">
+                    <span class="input-prefix" aria-hidden="true">+91</span>
+                    <input id="wiz-contact-phone" name="contactPhone" type="tel" inputmode="numeric" maxlength="12" class="form-control has-prefix tabular-nums" placeholder="98234 56789" autocomplete="tel-national" aria-describedby="hint-wiz-contact-phone error-wiz-contact-phone" required />
+                  </div>
+                  <p class="field-hint" id="hint-wiz-contact-phone">Masked publicly in the review queue (+91 XX*** **XXX) until verified.</p>
+                  <p class="field-error" id="error-wiz-contact-phone" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <label class="toggle-card" for="wiz-whatsapp-toggle">
+                <span>
+                  <span class="toggle-card-title">WhatsApp updates &amp; buyer alerts</span>
+                  <span class="toggle-card-desc">Receive moderation status and verified MIHAN inquiries on WhatsApp.</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="wiz-whatsapp-toggle" name="whatsappEnabled" checked />
+                  <span class="switch-slider"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- STEP 2: Property Details -->
+            <div class="form-body step-panel" id="step-panel-2" data-step-panel="2" hidden>
+              <div class="step-header">
+                <h2 class="step-title">Property Details</h2>
+                <p class="step-desc">Switch between Flat and Plot schemas—shared fields (sector, price, description) are preserved.</p>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Property Type <span class="required-mark" aria-hidden="true">*</span></span>
+                <div class="segmented-group" role="group" aria-label="Wizard Property Type">
+                  <button type="button" class="segmented-btn wiz-type-toggle" data-wiz-type="Flat" aria-pressed="true">Flat</button>
+                  <button type="button" class="segmented-btn wiz-type-toggle" data-wiz-type="Plot" aria-pressed="false">Plot</button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="wiz-sector-select">MIHAN Sector <span class="required-mark" aria-hidden="true">*</span></label>
+                  <select id="wiz-sector-select" name="sector" class="form-control" aria-describedby="error-wiz-sector">
+                    <option value="MIHAN Sector 11 - Residential">MIHAN Sector 11 - Residential</option>
+                    <option value="MIHAN Sector 9 - Residential">MIHAN Sector 9 - Residential</option>
+                    <option value="MIHAN Sector 7 - Residential">MIHAN Sector 7 - Residential</option>
+                    <option value="MIHAN Sector 12 - Residential">MIHAN Sector 12 - Residential</option>
+                    <option value="MIHAN SEZ - Commercial">MIHAN SEZ - Commercial</option>
+                    <option value="MIHAN Sector 4 - Industrial">MIHAN Sector 4 - Industrial</option>
+                  </select>
+                  <p class="field-error" id="error-wiz-sector" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group" id="flat-furnishing-wrap">
+                  <label class="field-label" for="wiz-furnishing-select">Furnishing <span class="required-mark" aria-hidden="true">*</span></label>
+                  <select id="wiz-furnishing-select" name="furnishing" class="form-control">
+                    <option value="Semi-Furnished">Semi-Furnished</option>
+                    <option value="Fully Furnished">Fully Furnished</option>
+                    <option value="Unfurnished">Unfurnished</option>
+                  </select>
+                </div>
+
+                <div class="field-group" id="plot-road-wrap" hidden>
+                  <label class="field-label" for="wiz-road-width">Road Width <span class="required-mark" aria-hidden="true">*</span></label>
+                  <div class="input-affix-wrap">
+                    <input id="wiz-road-width" name="roadWidth" type="text" inputmode="decimal" class="form-control has-suffix-md tabular-nums" placeholder="e.g. 30" aria-describedby="error-wiz-road-width" />
+                    <span class="input-suffix" aria-hidden="true">ft</span>
+                  </div>
+                  <p class="field-error" id="error-wiz-road-width" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <!-- Flat-only: BHK + Floor Number -->
+              <div class="schema-section" id="flat-schema-section">
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <span class="field-label">Configuration (BHK) <span class="required-mark" aria-hidden="true">*</span></span>
+                    <div class="chip-row" role="group" aria-label="Configuration BHK">
+                      <button type="button" class="chip-btn wiz-bhk-chip" data-wiz-bhk="1 BHK" aria-pressed="false">1 BHK</button>
+                      <button type="button" class="chip-btn wiz-bhk-chip" data-wiz-bhk="2 BHK" aria-pressed="true">2 BHK</button>
+                      <button type="button" class="chip-btn wiz-bhk-chip" data-wiz-bhk="3 BHK" aria-pressed="false">3 BHK</button>
+                      <button type="button" class="chip-btn wiz-bhk-chip" data-wiz-bhk="4 BHK" aria-pressed="false">4 BHK</button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="wiz-floor-number">Floor Number <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input id="wiz-floor-number" name="floorNumber" type="number" min="0" max="60" class="form-control tabular-nums" placeholder="e.g. 4 (0 for Ground)" aria-describedby="error-wiz-floor-number" />
+                    <p class="field-error" id="error-wiz-floor-number" role="alert" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Plot-only: Corner Plot -->
+              <div class="schema-section" id="plot-schema-section" hidden>
+                <label class="toggle-card" for="wiz-corner-plot-toggle">
+                  <span>
+                    <span class="toggle-card-title">Corner Plot</span>
+                    <span class="toggle-card-desc">Mark if this MIHAN plot has road frontage on two sides.</span>
+                  </span>
+                  <span class="switch">
+                    <input type="checkbox" id="wiz-corner-plot-toggle" name="cornerPlot" />
+                    <span class="switch-slider"></span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Area & Shared Expected Price -->
+              <div class="form-grid-2">
+                <div class="field-group" id="flat-area-wrap">
+                  <label class="field-label" for="wiz-carpet-area">Carpet Area <span class="required-mark" aria-hidden="true">*</span></label>
+                  <div class="input-affix-wrap">
+                    <input id="wiz-carpet-area" name="carpetArea" type="text" inputmode="decimal" class="form-control has-suffix-lg tabular-nums" placeholder="e.g. 1,180" aria-describedby="error-wiz-carpet-area" />
+                    <span class="input-suffix" aria-hidden="true">sq ft</span>
+                  </div>
+                  <p class="field-error" id="error-wiz-carpet-area" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group" id="plot-area-wrap" hidden>
+                  <label class="field-label" for="wiz-plot-area">Plot Area <span class="required-mark" aria-hidden="true">*</span></label>
+                  <div class="input-affix-wrap">
+                    <input id="wiz-plot-area" name="plotArea" type="text" inputmode="decimal" class="form-control has-suffix-lg tabular-nums" placeholder="e.g. 1,500" aria-describedby="error-wiz-plot-area" />
+                    <span class="input-suffix" aria-hidden="true">sq ft</span>
+                  </div>
+                  <p class="field-error" id="error-wiz-plot-area" role="alert" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="wiz-expected-price">Expected Price <span class="required-mark" aria-hidden="true">*</span></label>
+                  <div class="input-affix-wrap">
+                    <input id="wiz-expected-price" name="expectedPrice" type="text" inputmode="decimal" class="form-control has-suffix-md tabular-nums" placeholder="e.g. 54,00,000" aria-describedby="error-wiz-expected-price" />
+                    <span class="input-suffix" aria-hidden="true">INR</span>
+                  </div>
+                  <p class="field-error" id="error-wiz-expected-price" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="wiz-description">Short Description <span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="wiz-description" name="description" rows="3" class="form-control" placeholder="e.g. East-facing 2 BHK flat in MIHAN Sector 11 with covered parking and quick access to AIIMS Nagpur and Khapri Metro." aria-describedby="hint-wiz-desc error-wiz-description"></textarea>
+                <p class="field-hint" id="hint-wiz-desc">Keep it factual—mention facing, parking, and proximity to MIHAN landmarks.</p>
+                <p class="field-error" id="error-wiz-description" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <!-- STEP 3: Review & Submit -->
+            <div class="form-body step-panel" id="step-panel-3" data-step-panel="3" hidden>
+              <div class="step-header">
+                <h2 class="step-title">Review &amp; Submit</h2>
+                <p class="step-desc">Verify your listing details before sending to the MIHAN Property Desk moderation queue.</p>
+              </div>
+
+              <div class="review-section">
+                <div class="review-section-head">
+                  <h3 class="review-section-title">1. Role &amp; Contact</h3>
+                  <button type="button" class="btn-ghost" data-edit-step="1">Edit</button>
+                </div>
+                <dl class="review-dl" id="review-contact-dl"></dl>
+              </div>
+
+              <div class="review-section">
+                <div class="review-section-head">
+                  <h3 class="review-section-title">2. Property Details</h3>
+                  <button type="button" class="btn-ghost" data-edit-step="2">Edit</button>
+                </div>
+                <dl class="review-dl" id="review-property-dl"></dl>
+              </div>
+
+              <div class="privacy-note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>
+                  Your listing will enter the <strong>Moderated Review Queue</strong> with <strong>Pending Review</strong> status.
+                  Your phone number will be masked as <strong class="tabular-nums" id="review-masked-phone">+91 98*** **000</strong> on public cards until verified.
+                </span>
+              </div>
+            </div>
+
+            <!-- SUBMISSION RECEIPT -->
+            <div class="receipt-box" id="wiz-submission-receipt" hidden>
+              <div class="receipt-head">
+                <div class="receipt-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="receipt-title">Listing Submitted for Review</h2>
+                  <p class="receipt-sub">Your property has been added to the local Moderated Review Queue and your draft has been cleared.</p>
+                </div>
+              </div>
+
+              <div class="receipt-meta">
+                <div>
+                  <span class="receipt-meta-label">Reference ID</span>
+                  <span class="receipt-meta-val tabular-nums" id="wiz-receipt-ref-id">MPD-2026-0001</span>
+                </div>
+                <div>
+                  <span class="receipt-meta-label">Moderation Status</span>
+                  <span class="receipt-meta-val"><span class="badge-pending">Pending Review</span></span>
+                </div>
+                <div>
+                  <span class="receipt-meta-label">Public Contact Preview</span>
+                  <span class="receipt-meta-val tabular-nums" id="wiz-receipt-masked-phone">+91 98*** **000</span>
+                </div>
+              </div>
+
+              <div class="review-section">
+                <div class="review-section-head">
+                  <h3 class="review-section-title">Submitted Listing Summary</h3>
+                </div>
+                <dl class="review-dl" id="wiz-receipt-summary-dl"></dl>
+              </div>
+
+              <div class="receipt-actions">
+                <button type="button" class="btn btn-secondary" data-view-nav="queue">View Review Queue</button>
+                <button type="button" class="btn btn-primary" id="btn-post-another">Post Another Property</button>
+              </div>
+            </div>
+
+            <!-- Wizard Card Footer -->
+            <div class="form-footer" id="wizard-footer">
+              <button type="button" class="btn btn-secondary" id="btn-wiz-back" hidden>Back</button>
+              <div class="footer-right">
+                <button type="button" class="btn btn-secondary" id="btn-save-draft">Save Draft</button>
+                <button type="button" class="btn btn-primary" id="btn-wiz-next">
+                  <span id="btn-wiz-next-label">Continue to Property Details</span>
+                  <svg id="btn-wiz-next-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Sidebar: Live Listing Preview & Compact Review Queue -->
+        <aside class="sidebar-column" aria-label="Live listing preview and review queue">
+          <div class="card card-padded" id="live-preview-card">
+            <div class="sidebar-head">
+              <h2 class="sidebar-title">Live Listing Preview</h2>
+              <span class="badge-draft" id="preview-badge">Draft</span>
+            </div>
+            <p class="preview-summary" id="preview-summary">
+              Owner · Sell · 2 BHK Flat · MIHAN Sector 11 · Price TBD
+            </p>
+            <div class="preview-metrics">
+              <div class="metric-tile">
+                <span class="metric-label" id="preview-metric-1-label">Carpet Area</span>
+                <span class="metric-value tabular-nums" id="preview-metric-1-value">—</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label" id="preview-metric-2-label">Furnishing</span>
+                <span class="metric-value" id="preview-metric-2-value">Semi-Furnished</span>
+              </div>
+            </div>
+            <div class="preview-status" id="preview-whatsapp-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="preview-whatsapp-text">WhatsApp updates enabled</span>
+            </div>
+          </div>
+
+          <div class="card card-padded" id="sidebar-queue-card">
+            <div class="sidebar-head">
+              <h2 class="sidebar-title">Moderated Review Queue</h2>
+              <span class="queue-count tabular-nums" id="sidebar-queue-count">2 local</span>
+            </div>
+            <ul class="queue-list" id="sidebar-queue-list" aria-live="polite"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MODERATED REVIEW QUEUE ==================== -->
+    <section id="view-review-queue" class="container workspace-section" data-view-panel="queue" aria-label="Moderated Review Queue" hidden>
+      <div class="workspace-header">
+        <div>
+          <h1 class="workspace-title">Moderated Review Queue</h1>
+          <p class="workspace-subtitle">Community-submitted MIHAN listings awaiting verification. Full phone numbers remain masked publicly until approved.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-view-nav="post">
+          <span>Post Property</span>
+          <span class="free-tag">FREE</span>
+        </button>
+      </div>
+
+      <div class="card card-padded">
+        <div class="sidebar-head">
+          <h2 class="sidebar-title">Pending Submissions</h2>
+          <span class="queue-count tabular-nums" id="full-queue-count">2 local</span>
+        </div>
+        <ul class="queue-list queue-list--full" id="full-queue-list" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Landmark -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-context">
+        <p class="footer-copy">© 2026 MIHAN Property Desk · MIHAN, Nagpur, Maharashtra</p>
+        <p class="footer-sub">100% static GitHub Pages portal for verified MahaRERA &amp; resale MIHAN property discovery.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <button type="button" class="footer-link" id="footer-guide-btn">MIHAN Guide</button>
+        <button type="button" class="footer-link" id="footer-rera-btn">MahaRERA Info</button>
+        <a class="footer-link" href="https://maharera.maharashtra.gov.in/projects-search-result" target="_blank" rel="noopener noreferrer">MahaRERA Portal</a>
+        <a class="footer-link" href="#main-content">Back to Top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Property Detail Slide-over Drawer (PR #4 + PR #8) -->
+  <aside class="drawer drawer--wide" id="property-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-drawer-title" hidden>
+    <div class="drawer-header">
+      <div class="drawer-header-text">
+        <div id="detail-drawer-badge-slot"></div>
+        <h2 class="drawer-title" id="detail-drawer-title">Property Details</h2>
+        <p class="drawer-subtitle" id="detail-drawer-locality"></p>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-detail-drawer-btn" aria-label="Close property detail drawer">×</button>
+    </div>
+    <div class="drawer-body" id="detail-drawer-body"></div>
+    <div class="drawer-footer drawer-footer--actions" id="detail-drawer-footer"></div>
+  </aside>
+
+  <!-- Shortlist Slide-over Drawer (PR #8) -->
+  <aside class="drawer" id="shortlist-drawer" role="dialog" aria-modal="true" aria-labelledby="shortlist-drawer-title" hidden>
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="shortlist-drawer-title">Shortlisted Properties (<span class="tabular-nums" id="drawer-shortlist-count">0</span>)</h2>
+      <button type="button" class="icon-close-btn" id="close-shortlist-btn" aria-label="Close shortlist drawer">×</button>
+    </div>
+    <div class="drawer-body" id="shortlist-items"></div>
+    <div class="drawer-footer">
+      <button type="button" class="text-btn" id="clear-shortlist-btn">Clear Shortlist</button>
+      <button type="button" class="primary-btn-sm" id="copy-share-link-btn">Copy Search URL</button>
+    </div>
+  </aside>
+
+  <!-- Centered Accessible Inquiry & Site-Visit Modal (PR #3 + PR #6) -->
+  <div class="modal-backdrop" id="inquiry-modal-backdrop" hidden>
+    <div class="modal-dialog" id="inquiry-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiry-modal-title">
+      <button type="button" class="modal-close" id="inquiry-modal-close-btn" aria-label="Close inquiry modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="modal-header-block">
+        <h2 class="modal-title" id="inquiry-modal-title">Contact Agent</h2>
+        <div class="property-context-pill" id="modal-property-context">General MIHAN Property Inquiry · MIHAN, Nagpur</div>
+      </div>
+
+      <!-- Form View -->
+      <div id="inquiry-form-view">
+        <div class="modal-intent-toggle" role="group" aria-label="Inquiry type">
+          <button type="button" class="modal-intent-btn" id="toggle-callback" aria-pressed="true">Callback</button>
+          <button type="button" class="modal-intent-btn" id="toggle-visit" aria-pressed="false">Site Visit</button>
+        </div>
+
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <!-- Honeypot field -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="inq-company-website">Company Website</label>
+            <input type="text" id="inq-company-website" name="companyWebsite" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inq-full-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="inq-full-name" name="fullName" class="form-control" placeholder="Aarav Deshmukh" autocomplete="name" aria-describedby="inq-full-name-error" required />
+            <p class="field-error" id="inq-full-name-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inq-mobile">Mobile Number <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="phone-group" id="inq-mobile-group">
+              <span class="phone-prefix" aria-hidden="true">+91</span>
+              <input type="tel" id="inq-mobile" name="mobile" class="phone-input tabular-nums" placeholder="98230 14520" inputmode="numeric" autocomplete="tel-national" maxlength="12" aria-describedby="inq-mobile-error" required />
+            </div>
+            <p class="field-error" id="inq-mobile-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inq-email">Email (Optional)</label>
+            <input type="email" id="inq-email" name="email" class="form-control" placeholder="aarav.deshmukh@example.com" autocomplete="email" aria-describedby="inq-email-error" />
+            <p class="field-error" id="inq-email-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inq-callback-window">Preferred Callback Window</label>
+            <select id="inq-callback-window" name="callbackWindow" class="form-control">
+              <option value="today-4-6" selected>Today, 4:00 PM - 6:00 PM</option>
+              <option value="today-6-8">Today, 6:00 PM - 8:00 PM</option>
+              <option value="tomorrow-10-12">Tomorrow, 10:00 AM - 12:00 PM</option>
+              <option value="tomorrow-2-4">Tomorrow, 2:00 PM - 4:00 PM</option>
+            </select>
+          </div>
+
+          <div class="consent-group">
+            <label class="checkbox-row" for="inq-whatsapp">
+              <input type="checkbox" id="inq-whatsapp" name="whatsappConsent" class="checkbox-input" />
+              <span class="checkbox-text">Send property brochure and updates on WhatsApp</span>
+            </label>
+
+            <div>
+              <label class="checkbox-row" for="inq-terms">
+                <input type="checkbox" id="inq-terms" name="termsAccepted" class="checkbox-input" aria-describedby="inq-terms-error" required />
+                <span class="checkbox-text">I agree to the Terms and Privacy Policy <span class="required-mark" aria-hidden="true">*</span></span>
+              </label>
+              <p class="field-error" id="inq-terms-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- Inline Failure Banner with Retry + mailto: Fallback -->
+          <div class="submission-error-banner" id="submission-error-banner" role="alert" hidden>
+            <p class="submission-error-text" id="submission-error-text"></p>
+            <div class="error-banner-actions">
+              <button type="button" class="btn btn-secondary" id="retry-submission-btn">Retry Submission</button>
+              <a class="btn btn-primary" id="fallback-mailto-link" href="mailto:desk@mihanpropertydesk.in">Send via Email</a>
+            </div>
+          </div>
+
+          <div class="submit-block">
+            <button type="submit" class="btn btn-primary btn-block" id="submit-inquiry-btn">Send Inquiry</button>
+            <p class="submit-caption">Instant confirmation receipt · Response within 15 mins</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation Receipt View -->
+      <div class="receipt-view" id="inquiry-receipt-view" aria-live="polite" hidden>
+        <div class="receipt-header">
+          <span class="receipt-badge">Request Received</span>
+          <h3 class="receipt-heading">Your inquiry has been submitted</h3>
+          <p class="receipt-subtext">A verified MIHAN Property Desk advisor will reach out during your selected window.</p>
+        </div>
+
+        <div class="receipt-card">
+          <div class="receipt-row">
+            <span class="receipt-label">Reference ID</span>
+            <span class="receipt-value receipt-ref tabular-nums" id="receipt-reference-id"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Property</span>
+            <span class="receipt-value" id="receipt-property"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Locality</span>
+            <span class="receipt-value" id="receipt-locality"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Request Type</span>
+            <span class="receipt-value" id="receipt-intent"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Callback Window</span>
+            <span class="receipt-value" id="receipt-window"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Expected Callback</span>
+            <span class="receipt-value" id="receipt-expected-time"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">WhatsApp Updates</span>
+            <span class="receipt-value" id="receipt-whatsapp"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-label">Submitted At</span>
+            <span class="receipt-value tabular-nums" id="receipt-timestamp"></span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="receipt-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal (MIHAN Guide / MahaRERA Info) -->
+  <div class="info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="info-modal-title">MIHAN Guide</h2>
+      <button type="button" class="icon-close-btn" id="close-info-modal-btn" aria-label="Close information dialog">×</button>
+    </div>
+    <div class="drawer-body" id="info-modal-body"></div>
+    <div class="drawer-footer">
+      <span></span>
+      <button type="button" class="btn btn-primary" id="info-modal-ok-btn">Got it</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/catalog-engine.js"></script>
+  <script src="js/inquiry-service.js"></script>
+  <script src="js/post-property-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
