@@ -1,0 +1,13 @@
+{
+  "name": "mihan-property-desk",
+  "version": "1.0.0",
+  "description": "MIHAN Property Desk — Nagpur property listings with serverless inquiry and site-visit modal",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
