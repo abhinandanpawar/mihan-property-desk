@@ -1,0 +1,329 @@
+{
+  "catalogVersion": "1.0.0",
+  "region": "MIHAN, Nagpur",
+  "currency": "INR",
+  "areaUnit": "sq ft",
+  "updatedAt": "2026-12-20",
+  "listings": [
+    {
+      "id": "mpd-001",
+      "title": "3 BHK Corner Apartment near AIIMS",
+      "category": "Residential",
+      "transactionType": "Buy",
+      "zone": "MIHAN Non-SEZ",
+      "locality": "First City Corridor, MIHAN Non-SEZ",
+      "priceInr": 6800000,
+      "priceUnit": "total",
+      "areaSqFt": 1650,
+      "possessionStatus": "Ready to Move",
+      "listedDate": "2026-12-18",
+      "description": "Sunlit east-facing 3 BHK corner apartment with cross-ventilation, modular kitchen, and two balconies overlooking landscaped greens, located 5 minutes from AIIMS Nagpur.",
+      "specifications": [
+        { "label": "Configuration", "value": "3 BHK, 2 Baths" },
+        { "label": "Facing", "value": "East" },
+        { "label": "Parking", "value": "1 Covered Stilt" },
+        { "label": "Floor", "value": "6th of 14 Floors" },
+        { "label": "RERA Status", "value": "MahaRERA Registered" }
+      ],
+      "highlights": [
+        "5 mins to AIIMS Nagpur & IIM Nagpur",
+        "8 mins to Khapri & Wardha Road Metro",
+        "24x7 power backup & gated security"
+      ],
+      "locationNotes": "Positioned inside the MIHAN Non-SEZ residential belt with direct 24m sector road connectivity to Wardha Road and Dr. Babasaheb Ambedkar International Airport.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Residential Advisory",
+        "phone": "+91 712 298 4100",
+        "email": "inquiries@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-002",
+      "title": "Grade-A Office Floor in SEZ IT Park",
+      "category": "Commercial",
+      "transactionType": "Buy",
+      "zone": "MIHAN SEZ",
+      "locality": "Central IT Park, MIHAN SEZ",
+      "priceInr": 12500000,
+      "priceUnit": "total",
+      "areaSqFt": 3200,
+      "possessionStatus": "Ready to Move",
+      "listedDate": "2026-12-16",
+      "description": "Warm-shell Grade-A commercial office floor inside MIHAN SEZ with centralized HVAC provision, dual fiber risers, and high-speed passenger elevators.",
+      "specifications": [
+        { "label": "Layout", "value": "Open Plan, 2 Restrooms" },
+        { "label": "Facing", "value": "North" },
+        { "label": "Parking", "value": "4 Reserved Basement" },
+        { "label": "Power Backup", "value": "100% DG Synchronized" },
+        { "label": "Compliance", "value": "SEZ Development Approved" }
+      ],
+      "highlights": [
+        "Inside MIHAN SEZ IT & ITeS corridor",
+        "10 mins to Nagpur International Airport",
+        "Dual-source 33 kV SEZ power grid"
+      ],
+      "locationNotes": "Adjacent to major IT campuses in MIHAN SEZ with dedicated shuttle access to Khapri Metro Station and NH-44.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Commercial Leasing & Sales",
+        "phone": "+91 712 298 4102",
+        "email": "commercial@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-003",
+      "title": "NMRDA Sanctioned Corner Plot",
+      "category": "Plot",
+      "transactionType": "Buy",
+      "zone": "Wardha Road",
+      "locality": "Chinchbhavan — Wardha Road",
+      "priceInr": 4200000,
+      "priceUnit": "total",
+      "areaSqFt": 2400,
+      "possessionStatus": "Immediate Possession",
+      "listedDate": "2026-12-15",
+      "description": "RL and NMRDA sanctioned residential corner plot with concrete internal roads, underground drainage, and demarcated boundary markers just off Wardha Road.",
+      "specifications": [
+        { "label": "Dimensions", "value": "40 ft × 60 ft Corner" },
+        { "label": "Facing", "value": "North-East" },
+        { "label": "Road Width", "value": "12m & 9m Concrete Roads" },
+        { "label": "Utilities", "value": "Water, Sewer & Streetlights" },
+        { "label": "Approval", "value": "NMRDA & RL Sanctioned" }
+      ],
+      "highlights": [
+        "2 mins off Wardha Road (NH-44)",
+        "6 mins to Khapri Metro Station",
+        "Clear title with bank loan eligibility"
+      ],
+      "locationNotes": "Located in an established residential layout along Wardha Road with quick access to Samruddhi Mahamarg interchange and MIHAN main gate.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Plots & Land",
+        "phone": "+91 712 298 4105",
+        "email": "plots@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-004",
+      "title": "Logistics Warehouse near Cargo Hub",
+      "category": "Warehouse",
+      "transactionType": "Rent",
+      "zone": "Khapri",
+      "locality": "Khapri Logistics Corridor",
+      "priceInr": 85000,
+      "priceUnit": "monthly",
+      "areaSqFt": 8500,
+      "possessionStatus": "Ready to Move",
+      "listedDate": "2026-12-19",
+      "description": "High-clearance PEB warehouse with FM2 grade VDF flooring, two hydraulic loading docks, and wide container turning apron minutes from the MIHAN Cargo Hub.",
+      "specifications": [
+        { "label": "Clear Height", "value": "28 ft Center / 24 ft Eaves" },
+        { "label": "Loading Docks", "value": "2 Hydraulic Dock Levelers" },
+        { "label": "Power Load", "value": "50 kVA Industrial" },
+        { "label": "Floor Load", "value": "5 MT / sq m VDF" },
+        { "label": "Compliance", "value": "Fire NOC Approved" }
+      ],
+      "highlights": [
+        "3 mins to MIHAN Multi-Modal Cargo Hub",
+        "Direct 40-ft container access from NH-44",
+        "Attached mezzanine office & driver rest area"
+      ],
+      "locationNotes": "Situated in Khapri's industrial logistics belt with seamless connectivity to Outer Ring Road, Wardha Road, and Nagpur Air Cargo terminal.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Industrial & Warehousing",
+        "phone": "+91 712 298 4110",
+        "email": "warehousing@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-005",
+      "title": "2 BHK Garden-Facing Flat",
+      "category": "Residential",
+      "transactionType": "Buy",
+      "zone": "MIHAN Non-SEZ",
+      "locality": "Shivangaon Sector, MIHAN Non-SEZ",
+      "priceInr": 4800000,
+      "priceUnit": "total",
+      "areaSqFt": 1180,
+      "possessionStatus": "Ready to Move",
+      "listedDate": "2026-12-12",
+      "description": "Well-proportioned 2 BHK apartment overlooking the central landscaped courtyard, ideal for medical professionals at AIIMS or IT employees in MIHAN.",
+      "specifications": [
+        { "label": "Configuration", "value": "2 BHK, 2 Baths" },
+        { "label": "Facing", "value": "West / Central Park" },
+        { "label": "Parking", "value": "1 Covered" },
+        { "label": "Floor", "value": "4th of 10 Floors" },
+        { "label": "RERA Status", "value": "MahaRERA Registered" }
+      ],
+      "highlights": [
+        "6 mins to AIIMS & IIM Nagpur",
+        "Overlooks central landscaped park",
+        "Clubhouse, jogging track & solar water heating"
+      ],
+      "locationNotes": "Quiet residential enclave in MIHAN Non-SEZ with daily convenience retail, school bus pickup, and 10-minute drive to Nagpur Airport.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Residential Advisory",
+        "phone": "+91 712 298 4100",
+        "email": "inquiries@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-006",
+      "title": "Retail Showroom Space on Wardha Road",
+      "category": "Commercial",
+      "transactionType": "Buy",
+      "zone": "Wardha Road",
+      "locality": "Chinchbhavan Main Road, Wardha Road",
+      "priceInr": 9500000,
+      "priceUnit": "total",
+      "areaSqFt": 1900,
+      "possessionStatus": "Ready to Move",
+      "listedDate": "2026-12-10",
+      "description": "Double-height ground-floor commercial showroom with 32 ft glass frontage facing Wardha Road, suited for banking, healthcare diagnostics, or automotive retail.",
+      "specifications": [
+        { "label": "Configuration", "value": "Ground Floor + Mezzanine" },
+        { "label": "Frontage", "value": "32 ft Main Road Facing" },
+        { "label": "Parking", "value": "Dedicated Visitor Forecourt" },
+        { "label": "Ceiling Height", "value": "14 ft Clear" },
+        { "label": "RERA Status", "value": "MahaRERA Registered" }
+      ],
+      "highlights": [
+        "High-visibility Wardha Road frontage",
+        "5 mins to Chinchbhavan Metro Station",
+        "Provision for signage & outdoor AC units"
+      ],
+      "locationNotes": "Prime arterial frontage on Wardha Road capturing commuter traffic between Nagpur city center, airport, and MIHAN.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Commercial Leasing & Sales",
+        "phone": "+91 712 298 4102",
+        "email": "commercial@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-007",
+      "title": "Plug-and-Play IT Office Suite in SEZ",
+      "category": "Commercial",
+      "transactionType": "Rent",
+      "zone": "MIHAN SEZ",
+      "locality": "Sector 11, MIHAN SEZ",
+      "priceInr": 145000,
+      "priceUnit": "monthly",
+      "areaSqFt": 3600,
+      "possessionStatus": "Immediate Possession",
+      "listedDate": "2026-12-20",
+      "description": "Fully furnished 48-seat IT office suite in MIHAN SEZ featuring two conference rooms, server room with precision cooling, and cafeteria access.",
+      "specifications": [
+        { "label": "Seating Capacity", "value": "48 Workstations + 2 Cabins" },
+        { "label": "Meeting Rooms", "value": "2 Conference Rooms" },
+        { "label": "Parking", "value": "5 Car + 20 Two-Wheeler" },
+        { "label": "Lease Tenure", "value": "3–5 Years Standard" },
+        { "label": "Compliance", "value": "SEZ Co-Developer Certified" }
+      ],
+      "highlights": [
+        "Move-in ready IT infrastructure & structured cabling",
+        "4 mins to TCS & Infosys MIHAN campuses",
+        "24x7 biometric access & power redundancy"
+      ],
+      "locationNotes": "Inside the MIHAN SEZ processing zone with direct entry from SEZ Gate 1 and rapid transit connectivity to Nagpur Airport.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Commercial Leasing & Sales",
+        "phone": "+91 712 298 4102",
+        "email": "commercial@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-008",
+      "title": "Bonded Industrial Warehouse in SEZ",
+      "category": "Warehouse",
+      "transactionType": "Rent",
+      "zone": "MIHAN SEZ",
+      "locality": "SEZ Logistics Park, MIHAN SEZ",
+      "priceInr": 195000,
+      "priceUnit": "monthly",
+      "areaSqFt": 12000,
+      "possessionStatus": "Ready to Move",
+      "listedDate": "2026-12-17",
+      "description": "Grade-A bonded warehouse inside MIHAN SEZ tailored for pharma, aerospace spares, and export-oriented distribution with dock shelters and sprinkler system.",
+      "specifications": [
+        { "label": "Clear Height", "value": "32 ft Center / 26 ft Eaves" },
+        { "label": "Loading Bays", "value": "4 Raised Docks with Shelters" },
+        { "label": "Power Load", "value": "100 kVA SEZ Grid" },
+        { "label": "Fire Safety", "value": "ESFR Sprinkler & Hydrant" },
+        { "label": "Customs Zone", "value": "SEZ Bonded Eligible" }
+      ],
+      "highlights": [
+        "Inside MIHAN SEZ customs-notified zone",
+        "5 mins to Air Cargo & Container Depot",
+        "Wide 18m concrete yard for articulated trailers"
+      ],
+      "locationNotes": "Positioned within the MIHAN SEZ logistics cluster with streamlined customs clearance and immediate access to Samruddhi Expressway.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Industrial & Warehousing",
+        "phone": "+91 712 298 4110",
+        "email": "warehousing@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-009",
+      "title": "Furnished 2 BHK Executive Flat near TCS",
+      "category": "Residential",
+      "transactionType": "Rent",
+      "zone": "MIHAN Non-SEZ",
+      "locality": "Central Township, MIHAN Non-SEZ",
+      "priceInr": 24000,
+      "priceUnit": "monthly",
+      "areaSqFt": 1150,
+      "possessionStatus": "Immediate Possession",
+      "listedDate": "2026-12-14",
+      "description": "Fully furnished 2 BHK apartment with split ACs, wardrobes, modular kitchen, and washing machine—ready for corporate executives and visiting faculty.",
+      "specifications": [
+        { "label": "Configuration", "value": "2 BHK, 2 Baths, 2 Balconies" },
+        { "label": "Furnishing", "value": "Fully Furnished (ACs + Appliances)" },
+        { "label": "Security Deposit", "value": "2 Months Rent" },
+        { "label": "Parking", "value": "1 Covered" },
+        { "label": "Preferred Tenants", "value": "Corporate / Family" }
+      ],
+      "highlights": [
+        "7 mins to MIHAN SEZ Gate & TCS Campus",
+        "High-speed fiber broadband ready",
+        "Gated community with gym & clubhouse"
+      ],
+      "locationNotes": "Located in the MIHAN Non-SEZ township near schools, pharmacy, and direct auto/cab pickup for Khapri Metro.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Residential Advisory",
+        "phone": "+91 712 298 4100",
+        "email": "inquiries@mihanpropertydesk.example"
+      }
+    },
+    {
+      "id": "mpd-010",
+      "title": "Highway-Facing Commercial Plot in Khapri",
+      "category": "Plot",
+      "transactionType": "Buy",
+      "zone": "Khapri",
+      "locality": "Khapri — Outer Ring Road Junction",
+      "priceInr": 11500000,
+      "priceUnit": "total",
+      "areaSqFt": 5000,
+      "possessionStatus": "Ready to Move",
+      "listedDate": "2026-12-11",
+      "description": "Level NA-converted commercial plot near Khapri Metro and Outer Ring Road junction, suitable for a cold-storage depot, service center, or business hotel.",
+      "specifications": [
+        { "label": "Dimensions", "value": "50 ft × 100 ft Rectangular" },
+        { "label": "Facing", "value": "South-East" },
+        { "label": "Road Width", "value": "18m Service Road" },
+        { "label": "Land Use", "value": "NA Commercial Converted" },
+        { "label": "Approval", "value": "NMRDA Sanctioned" }
+      ],
+      "highlights": [
+        "4 mins to Khapri Metro Station",
+        "Direct link to Outer Ring Road & NH-44",
+        "Ideal for logistics office or commercial build-to-suit"
+      ],
+      "locationNotes": "Strategic junction plot in Khapri serving both MIHAN industrial traffic and Wardha Road commercial corridor.",
+      "contact": {
+        "advisor": "MIHAN Property Desk — Plots & Land",
+        "phone": "+91 712 298 4105",
+        "email": "plots@mihanpropertydesk.example"
+      }
+    }
+  ]
+}
