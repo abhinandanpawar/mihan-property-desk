@@ -1,0 +1,160 @@
+{
+  "portalUrl": "https://maharera.maharashtra.gov.in/projects-search-result",
+  "corridorBenchmarks": {
+    "summary": "MIHAN Plots: ₹35.4 Lac – ₹1.38 Cr | Flats Avg: ₹4,591/sqft",
+    "corridors": [
+      { "name": "Wardha Road", "range": "₹4,450 – ₹5,100/sqft" },
+      { "name": "Jamtha", "range": "₹2,850 – ₹3,600/sqft" },
+      { "name": "Besa", "range": "₹4,200 – ₹4,750/sqft" },
+      { "name": "Hingna Road", "range": "₹3,100 – ₹4,150/sqft" },
+      { "name": "Jaitala", "range": "₹3,800 – ₹4,400/sqft" }
+    ]
+  },
+  "listings": [
+    {
+      "id": "mahalaxmi-nagar-51-anaya",
+      "title": "Mahalaxmi Nagar 51 Anaya",
+      "locality": "MIHAN",
+      "propertyType": "plots",
+      "propertyTypeLabel": "Plot",
+      "mahareraRegistered": true,
+      "mahareraId": "PP1190002602003",
+      "totalPriceInr": 4860000,
+      "areaSqft": 1458,
+      "dimensions": "27 X 54 ft",
+      "configuration": null,
+      "possessionStatus": "Immediate Possession",
+      "ownership": "Freehold",
+      "roadWidth": "12 m",
+      "facing": "East",
+      "corridorNote": "MIHAN SEZ & Wardha Road corridor · Priced within the ₹35.4 Lac – ₹1.38 Cr MIHAN plot benchmark.",
+      "landmarks": [
+        { "name": "MIHAN SEZ", "chipLabel": "MIHAN SEZ", "distanceKm": 2.4 },
+        { "name": "Khapri Metro", "chipLabel": "Khapri Metro", "distanceKm": 3.8 },
+        { "name": "Nagpur Airport", "chipLabel": "Airport", "distanceKm": 6.1 },
+        { "name": "Wardha Road", "chipLabel": "Wardha Road", "distanceKm": 1.9 }
+      ]
+    },
+    {
+      "id": "shivam-residency-3bhk",
+      "title": "Shivam Residency 3 BHK",
+      "locality": "Wardha Road",
+      "propertyType": "flats",
+      "propertyTypeLabel": "Flat",
+      "mahareraRegistered": true,
+      "mahareraId": "P50500048219",
+      "totalPriceInr": 6418000,
+      "areaSqft": 1398,
+      "dimensions": null,
+      "configuration": "3 BHK",
+      "possessionStatus": "Ready to Move",
+      "ownership": "Freehold",
+      "roadWidth": "18 m",
+      "facing": "North-East",
+      "corridorNote": "Wardha Road corridor · Matches the ₹4,591/sqft MIHAN apartment average across Wardha Road, Besa, and Jaitala.",
+      "landmarks": [
+        { "name": "Wardha Road", "chipLabel": "Wardha Road", "distanceKm": 0.8 },
+        { "name": "AIIMS Nagpur", "chipLabel": "AIIMS", "distanceKm": 4.2 },
+        { "name": "Khapri Metro", "chipLabel": "Khapri Metro", "distanceKm": 3.1 },
+        { "name": "Nagpur Airport", "chipLabel": "Airport", "distanceKm": 5.2 }
+      ]
+    },
+    {
+      "id": "jamtha-greens-plot-14",
+      "title": "Jamtha Greens Plot 14",
+      "locality": "Jamtha",
+      "propertyType": "plots",
+      "propertyTypeLabel": "Plot",
+      "mahareraRegistered": false,
+      "mahareraId": null,
+      "resaleDisclaimer": "This is a resale / unregistered individual plot listing and is not covered by an active MahaRERA project registration. Buyers must independently verify the 7/12 extract, NA layout sanction, RL letter, and title chain documents before paying any booking amount.",
+      "totalPriceInr": 3650000,
+      "areaSqft": 1250,
+      "dimensions": "25 X 50 ft",
+      "configuration": null,
+      "possessionStatus": "Resale · Immediate",
+      "ownership": "Freehold",
+      "roadWidth": "9 m",
+      "facing": "West",
+      "corridorNote": "Jamtha – Wardha Road belt · Entry-tier plot pricing near the ₹35.4 Lac lower bound for MIHAN corridor plots.",
+      "landmarks": [
+        { "name": "Jamtha Chowk", "chipLabel": "Jamtha Chowk", "distanceKm": 1.1 },
+        { "name": "MIHAN SEZ", "chipLabel": "MIHAN SEZ", "distanceKm": 3.6 },
+        { "name": "Wardha Road", "chipLabel": "Wardha Road", "distanceKm": 1.4 },
+        { "name": "Khapri Metro", "chipLabel": "Khapri Metro", "distanceKm": 5.5 }
+      ]
+    },
+    {
+      "id": "besa-skyline-2bhk",
+      "title": "Besa Skyline 2 BHK",
+      "locality": "Besa",
+      "propertyType": "flats",
+      "propertyTypeLabel": "Flat",
+      "mahareraRegistered": true,
+      "mahareraId": "P50500051904",
+      "totalPriceInr": 4681400,
+      "areaSqft": 1052,
+      "dimensions": null,
+      "configuration": "2 BHK",
+      "possessionStatus": "Under Construction",
+      "ownership": "Freehold",
+      "roadWidth": "12 m",
+      "facing": "North",
+      "corridorNote": "Besa – Beltara corridor · Slightly below the ₹4,591/sqft MIHAN flat benchmark with strong airport connectivity.",
+      "landmarks": [
+        { "name": "Besa Square", "chipLabel": "Besa Square", "distanceKm": 0.6 },
+        { "name": "Nagpur Airport", "chipLabel": "Airport", "distanceKm": 5.4 },
+        { "name": "Wardha Road", "chipLabel": "Wardha Road", "distanceKm": 2.8 },
+        { "name": "MIHAN SEZ", "chipLabel": "MIHAN SEZ", "distanceKm": 6.3 }
+      ]
+    },
+    {
+      "id": "hingna-corner-plot-8",
+      "title": "Hingna Vista Corner Plot 8",
+      "locality": "Hingna Road",
+      "propertyType": "plots",
+      "propertyTypeLabel": "Plot",
+      "mahareraRegistered": true,
+      "mahareraId": "P50500054112",
+      "totalPriceInr": 11800000,
+      "areaSqft": 3000,
+      "dimensions": "50 X 60 ft",
+      "configuration": null,
+      "possessionStatus": "NMRDA Sanctioned",
+      "ownership": "Freehold",
+      "roadWidth": "15 m",
+      "facing": "North-East",
+      "corridorNote": "Hingna Road – MIHAN West corridor · Large corner plot aligned with upper MIHAN plot benchmarks (up to ₹1.38 Cr).",
+      "landmarks": [
+        { "name": "MIHAN SEZ", "chipLabel": "MIHAN SEZ", "distanceKm": 4.1 },
+        { "name": "Nagpur Airport", "chipLabel": "Airport", "distanceKm": 7.2 },
+        { "name": "Khapri Metro", "chipLabel": "Khapri Metro", "distanceKm": 6.4 },
+        { "name": "Wardha Road", "chipLabel": "Wardha Road", "distanceKm": 4.9 }
+      ]
+    },
+    {
+      "id": "jaitala-resale-2bhk",
+      "title": "Jaitala Classic 2 BHK",
+      "locality": "Jaitala",
+      "propertyType": "flats",
+      "propertyTypeLabel": "Flat",
+      "mahareraRegistered": false,
+      "mahareraId": null,
+      "resaleDisclaimer": "This is a secondary-market resale flat completed prior to current project registration cycles. Buyers must independently verify the sale deed chain, society NOC, occupancy certificate, and encumbrance certificate.",
+      "totalPriceInr": 4350000,
+      "areaSqft": 1060,
+      "dimensions": null,
+      "configuration": "2 BHK",
+      "possessionStatus": "Resale · Ready to Move",
+      "ownership": "Freehold",
+      "roadWidth": "12 m",
+      "facing": "South-East",
+      "corridorNote": "Jaitala – Hingna Road corridor · Resale apartment priced competitively below the ₹4,591/sqft MIHAN average.",
+      "landmarks": [
+        { "name": "MIHAN SEZ", "chipLabel": "MIHAN SEZ", "distanceKm": 5.8 },
+        { "name": "Nagpur Airport", "chipLabel": "Airport", "distanceKm": 6.5 },
+        { "name": "Wardha Road", "chipLabel": "Wardha Road", "distanceKm": 4.3 }
+      ]
+    }
+  ]
+}
