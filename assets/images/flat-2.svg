@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="f2-sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="55%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="f2-facade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="f2-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#f2-sky)"/>
+  <!-- Soft Horizon -->
+  <rect y="316" width="640" height="84" fill="#E2E8F0"/>
+  <rect y="316" width="640" height="4" fill="#0F766E" opacity="0.25"/>
+  <!-- Stepped Modern Condominium Complex -->
+  <!-- Left Wing -->
+  <rect x="86" y="138" width="144" height="178" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="86" y="138" width="144" height="8" rx="2" fill="#0F172A"/>
+  <!-- Center High-Rise -->
+  <rect x="218" y="68" width="204" height="248" rx="6" fill="url(#f2-facade)" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="218" y="68" width="204" height="12" rx="2" fill="#0F766E"/>
+  <rect x="234" y="54" width="172" height="14" rx="3" fill="#0F172A"/>
+  <!-- Right Wing -->
+  <rect x="410" y="122" width="144" height="194" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="410" y="122" width="144" height="8" rx="2" fill="#0F766E"/>
+  <!-- Center Horizontal Ribbon Balconies -->
+  <g fill="url(#f2-glass)">
+    <rect x="238" y="98" width="164" height="26" rx="3"/>
+    <rect x="238" y="142" width="164" height="26" rx="3"/>
+    <rect x="238" y="186" width="164" height="26" rx="3"/>
+    <rect x="238" y="230" width="164" height="26" rx="3"/>
+  </g>
+  <!-- Warm Timber Balcony Dividers -->
+  <g fill="#D97706" opacity="0.8">
+    <rect x="292" y="98" width="5" height="26"/><rect x="346" y="98" width="5" height="26"/>
+    <rect x="292" y="142" width="5" height="26"/><rect x="346" y="142" width="5" height="26"/>
+    <rect x="292" y="186" width="5" height="26"/><rect x="346" y="186" width="5" height="26"/>
+    <rect x="292" y="230" width="5" height="26"/><rect x="346" y="230" width="5" height="26"/>
+  </g>
+  <!-- Side Wing Windows -->
+  <g fill="#334155" opacity="0.82">
+    <rect x="106" y="164" width="44" height="22" rx="2"/><rect x="162" y="164" width="40" height="22" rx="2"/>
+    <rect x="106" y="204" width="44" height="22" rx="2"/><rect x="162" y="204" width="40" height="22" rx="2"/>
+    <rect x="106" y="244" width="44" height="22" rx="2"/><rect x="162" y="244" width="40" height="22" rx="2"/>
+    <rect x="434" y="148" width="44" height="22" rx="2"/><rect x="490" y="148" width="44" height="22" rx="2"/>
+    <rect x="434" y="188" width="44" height="22" rx="2"/><rect x="490" y="188" width="44" height="22" rx="2"/>
+    <rect x="434" y="228" width="44" height="22" rx="2"/><rect x="490" y="228" width="44" height="22" rx="2"/>
+  </g>
+  <!-- Grand Podium Entrance -->
+  <rect x="256" y="272" width="128" height="44" rx="3" fill="#0F172A"/>
+  <rect x="288" y="280" width="64" height="36" fill="#14B8A6" opacity="0.35"/>
+  <!-- Reflecting Pool / Walkway -->
+  <polygon points="248,316 392,316 440,400 200,400" fill="#F8FAFC"/>
+  <polygon points="274,324 366,324 396,386 244,386" fill="#CCFBF1" opacity="0.7"/>
+  <!-- Landscaping -->
+  <circle cx="58" cy="300" r="22" fill="#0F766E" opacity="0.82"/>
+  <circle cx="582" cy="298" r="24" fill="#0F766E" opacity="0.82"/>
+  <circle cx="566" cy="306" r="14" fill="#14B8A6" opacity="0.65"/>
+</svg>

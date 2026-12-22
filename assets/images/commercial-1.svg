@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="c1-sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="c1-curtain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="55%" stop-color="#115E59"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="c1-wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#c1-sky)"/>
+  <!-- Plaza Ground -->
+  <rect y="316" width="640" height="84" fill="#E2E8F0"/>
+  <rect y="316" width="640" height="4" fill="#0F766E" opacity="0.3"/>
+  <!-- SEZ Commercial IT Park Glass Tower -->
+  <rect x="116" y="66" width="236" height="250" rx="6" fill="url(#c1-curtain)"/>
+  <!-- Curtain Wall Mullion Grid -->
+  <g stroke="#CCFBF1" stroke-opacity="0.22" stroke-width="1.5">
+    <line x1="156" y1="66" x2="156" y2="316"/><line x1="196" y1="66" x2="196" y2="316"/>
+    <line x1="236" y1="66" x2="236" y2="316"/><line x1="276" y1="66" x2="276" y2="316"/>
+    <line x1="316" y1="66" x2="316" y2="316"/>
+    <line x1="116" y1="106" x2="352" y2="106"/><line x1="116" y1="146" x2="352" y2="146"/>
+    <line x1="116" y1="186" x2="352" y2="186"/><line x1="116" y1="226" x2="352" y2="226"/>
+    <line x1="116" y1="266" x2="352" y2="266"/>
+  </g>
+  <!-- Diagonal Glass Sheen -->
+  <polygon points="116,66 226,66 116,226" fill="#FFFFFF" opacity="0.09"/>
+  <!-- Adjacent Corporate Annex -->
+  <rect x="352" y="132" width="174" height="184" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="352" y="132" width="174" height="10" fill="#0F172A"/>
+  <g fill="url(#c1-wing)">
+    <rect x="372" y="158" width="134" height="22" rx="2"/>
+    <rect x="372" y="194" width="134" height="22" rx="2"/>
+    <rect x="372" y="230" width="134" height="22" rx="2"/>
+  </g>
+  <!-- Ground Floor Retail / Lobby Canopy -->
+  <rect x="104" y="264" width="260" height="8" rx="2" fill="#D97706"/>
+  <rect x="136" y="272" width="196" height="44" fill="#0F172A"/>
+  <rect x="196" y="278" width="76" height="38" fill="#14B8A6" opacity="0.35"/>
+  <!-- Corporate Plaza Trees -->
+  <circle cx="64" cy="296" r="22" fill="#0F766E" opacity="0.82"/>
+  <circle cx="574" cy="294" r="24" fill="#0F766E" opacity="0.82"/>
+  <circle cx="556" cy="304" r="15" fill="#14B8A6" opacity="0.65"/>
+</svg>

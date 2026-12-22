@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="p3-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="p3-land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#p3-sky)"/>
+  <!-- Metro Viaduct in Background (Khapri / MIHAN Metro) -->
+  <rect x="0" y="148" width="640" height="12" fill="#94A3B8"/>
+  <rect x="0" y="142" width="640" height="6" fill="#CBD5E1"/>
+  <g fill="#94A3B8">
+    <rect x="92" y="160" width="14" height="54"/>
+    <rect x="242" y="160" width="14" height="54"/>
+    <rect x="392" y="160" width="14" height="54"/>
+    <rect x="542" y="160" width="14" height="54"/>
+  </g>
+  <!-- Sleek Metro Train -->
+  <rect x="210" y="126" width="168" height="18" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <rect x="224" y="131" width="24" height="7" rx="2" fill="#0F766E"/>
+  <rect x="256" y="131" width="24" height="7" rx="2" fill="#0F766E"/>
+  <rect x="288" y="131" width="24" height="7" rx="2" fill="#0F766E"/>
+  <rect x="320" y="131" width="24" height="7" rx="2" fill="#0F766E"/>
+  <!-- Ground -->
+  <rect y="210" width="640" height="190" fill="#F1F5F9"/>
+  <!-- Gated Layout Entrance Arch -->
+  <rect x="236" y="206" width="168" height="10" rx="3" fill="#0F172A"/>
+  <rect x="246" y="216" width="14" height="46" fill="#0F766E"/>
+  <rect x="380" y="216" width="14" height="46" fill="#0F766E"/>
+  <!-- Internal Concrete Road -->
+  <polygon points="274,250 366,250 456,400 184,400" fill="#475569"/>
+  <line x1="320" y1="252" x2="320" y2="398" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="8 8" opacity="0.6"/>
+  <!-- Left & Right Demarcated Plots -->
+  <polygon points="44,264 252,264 164,382 14,382" fill="url(#p3-land)" stroke="#0F766E" stroke-width="2"/>
+  <polygon points="388,264 596,264 626,382 476,382" fill="url(#p3-land)" stroke="#0F766E" stroke-width="2"/>
+  <!-- Trees -->
+  <g fill="#0F766E">
+    <circle cx="196" cy="242" r="14" opacity="0.82"/>
+    <circle cx="444" cy="242" r="14" opacity="0.82"/>
+    <circle cx="526" cy="246" r="12" opacity="0.68"/>
+    <circle cx="112" cy="246" r="12" opacity="0.68"/>
+  </g>
+</svg>
