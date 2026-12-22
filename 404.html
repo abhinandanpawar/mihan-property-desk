@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page Not Found | MIHAN Property Desk</title>
   <meta name="description" content="The requested page on MIHAN Property Desk could not be found." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,19 +16,35 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="/mihan-property-desk/">
-        <span class="brand-title">MIHAN Property Desk</span>
-        <span class="brand-subtitle">MIHAN, Nagpur · Maharashtra</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 20.5V9.5L10.5 4L18 9.5V20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 20.5V12.5L21 9V20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+            <path d="M2 20.5H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="8.5" y="13" width="4" height="7.5" rx="0.75" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">MIHAN Property Desk</span>
+          <span class="brand-subtitle">MIHAN, Nagpur · Maharashtra</span>
+        </span>
       </a>
     </div>
   </header>
 
   <main id="main-content" class="site-main" tabindex="-1">
     <section class="container not-found-wrap" aria-labelledby="not-found-heading">
-      <div class="card card-padded not-found-card">
-        <span class="badge-resale">404 · Not Found</span>
-        <h1 id="not-found-heading" class="not-found-title">Page Not Found</h1>
+      <div class="card not-found-card">
+        <div class="not-found-emblem" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <span class="badge-resale tabular-nums">Error 404 · Not Found</span>
+        <h1 id="not-found-heading" class="not-found-title">We couldn’t find that MIHAN page</h1>
         <p class="not-found-copy">
-          The page or listing you are looking for on MIHAN Property Desk could not be found or may have moved.
+          The listing or route you requested on MIHAN Property Desk may have moved or is no longer available. Return to the main catalog to explore verified plots, flats, villas, and commercial spaces in MIHAN, Nagpur.
         </p>
         <div class="not-found-actions">
           <a class="btn btn-primary" href="/mihan-property-desk/">Return to MIHAN Property Desk</a>
@@ -36,7 +55,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">© 2026 MIHAN Property Desk · MIHAN, Nagpur, Maharashtra</p>
+      <div class="footer-context">
+        <p class="footer-copy">© 2026 MIHAN Property Desk · MIHAN, Nagpur, Maharashtra</p>
+        <p class="footer-sub">100% static GitHub Pages portal for verified MahaRERA &amp; resale MIHAN property discovery.</p>
+      </div>
     </div>
   </footer>
 </body>

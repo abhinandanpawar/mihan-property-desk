@@ -267,15 +267,31 @@
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
   }
 
-  function buildCardMeta(item) {
-    const parts = [Engine.formatAreaLabel(item), item.possession];
+  const PIN_ICON_SVG =
+    '<svg class="inline-pin-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>' +
+    '<circle cx="12" cy="10" r="3"/>' +
+    '</svg>';
+
+  function buildCardSpecs(item) {
+    const col1Label = item.type === 'plots' ? 'Plot Area' : 'Area';
+    const col1Val = `${Number(item.areaSqFt || 0).toLocaleString('en-IN')} sq.ft.`;
+    const col2Label = 'Possession';
+    const col2Val = item.possession || '—';
+    let col3Label = 'Furnishing';
+    let col3Val = item.furnishing || '—';
     if (item.type === 'plots') {
-      if (item.facing) parts.push(item.facing);
-      if (item.roadWidthFt) parts.push(`${item.roadWidthFt} ft Road`);
-    } else {
-      if (item.furnishing) parts.push(item.furnishing);
+      col3Label = item.roadWidthFt ? 'Road / Facing' : 'Facing';
+      const shortFacing = (item.facing || '—').replace(' Facing', '');
+      col3Val = item.roadWidthFt
+        ? `${item.roadWidthFt}ft · ${shortFacing}`
+        : shortFacing || 'Freehold';
     }
-    return parts.join(' · ');
+    return [
+      { label: col1Label, value: col1Val },
+      { label: col2Label, value: col2Val },
+      { label: col3Label, value: col3Val },
+    ];
   }
 
   function renderFacetOptions() {
@@ -453,12 +469,21 @@
         const unitRateStr = Engine.formatUnitRate(item.priceInr, item.areaSqFt, item.intent);
         const landmarkChips = (Array.isArray(item.landmarks) ? item.landmarks : [])
           .slice(0, 3)
-          .map((lm) => `<span class="landmark-chip tabular-nums">${escapeHtml(lm.chipLabel || lm.name)} ${escapeHtml(lm.distanceKm)} km</span>`)
+          .map((lm) => `<span class="landmark-chip tabular-nums">${escapeHtml(lm.chipLabel || lm.name)} <strong class="landmark-chip-km">${escapeHtml(lm.distanceKm)} km</strong></span>`)
+          .join('');
+        const specsStrip = buildCardSpecs(item)
+          .map(
+            (spec) => `<div class="card-spec-item">
+              <span class="card-spec-label">${escapeHtml(spec.label)}</span>
+              <span class="card-spec-val tabular-nums">${escapeHtml(spec.value)}</span>
+            </div>`
+          )
           .join('');
 
         return `<article class="property-card" data-listing-id="${escapeHtml(item.id)}" data-rera="${Engine.isMahaReraVerified(item) ? 'true' : 'false'}">
           <div class="card-media">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)} in ${escapeHtml(item.subLocality)}" loading="lazy" />
+            <div class="card-media-scrim" aria-hidden="true"></div>
             <div class="card-badge-slot">${renderReraBadge(item, false)}</div>
             <button
               type="button"
@@ -474,25 +499,13 @@
                 <span class="card-price tabular-nums">${escapeHtml(priceStr)}</span>
                 <span class="card-rate tabular-nums">${escapeHtml(unitRateStr)}</span>
               </div>
-              <h2 class="card-title">${escapeHtml(item.title)}</h2>
-              <p class="card-locality">${escapeHtml(item.subLocality)} · ${escapeHtml(item.project)}</p>
-              <div class="card-meta tabular-nums">${escapeHtml(buildCardMeta(item))}</div>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p class="card-locality">${PIN_ICON_SVG}<span>${escapeHtml(item.subLocality)} · ${escapeHtml(item.project)}</span></p>
+              <div class="card-specs-strip">${specsStrip}</div>
               <div class="card-landmarks">${landmarkChips}</div>
             </div>
             <div class="card-actions">
-              <div class="card-actions-top">
-                <button type="button" class="card-btn-details" data-open-details="${escapeHtml(item.id)}">View Details &amp; MahaRERA</button>
-              </div>
-              <button
-                type="button"
-                class="btn btn-primary card-btn-sm"
-                data-inquiry-trigger
-                data-intent="callback"
-                data-property-id="${escapeHtml(item.id)}"
-                data-property-title="${escapeHtml(item.title)}"
-                data-property-locality="${escapeHtml(item.subLocality)}"
-                data-property-price="${escapeHtml(priceStr)}"
-              >Contact Agent</button>
+              <button type="button" class="btn btn-subtle card-btn-sm" data-open-details="${escapeHtml(item.id)}">Details</button>
               <button
                 type="button"
                 class="btn btn-secondary card-btn-sm"
@@ -502,7 +515,17 @@
                 data-property-title="${escapeHtml(item.title)}"
                 data-property-locality="${escapeHtml(item.subLocality)}"
                 data-property-price="${escapeHtml(priceStr)}"
-              >Book Site Visit</button>
+              >Site Visit</button>
+              <button
+                type="button"
+                class="btn btn-primary card-btn-sm"
+                data-inquiry-trigger
+                data-intent="callback"
+                data-property-id="${escapeHtml(item.id)}"
+                data-property-title="${escapeHtml(item.title)}"
+                data-property-locality="${escapeHtml(item.subLocality)}"
+                data-property-price="${escapeHtml(priceStr)}"
+              >Contact</button>
             </div>
           </div>
         </article>`;
@@ -642,14 +665,22 @@
     els.detailDrawerLocality.textContent = `${item.subLocality} · ${item.project}`;
 
     const complianceBlock = isRera
-      ? `<div>
+      ? `<div class="rera-callout-box" role="note">
+          <div class="rera-callout-head">
+            ${VERIFIED_ICON_SVG}
+            <div>
+              <p class="rera-callout-title">MahaRERA Registered Project</p>
+              <p class="rera-callout-id tabular-nums">Registration ID: ${escapeHtml(item.reraId)}</p>
+            </div>
+          </div>
           <a class="portal-verify-link" id="verify-portal-link" href="${escapeHtml(Engine.MAHARERA_PORTAL_URL)}" target="_blank" rel="noopener noreferrer">
-            ${EXTERNAL_LINK_SVG}<span>Verify on MahaRERA Portal (${escapeHtml(item.reraId)})</span>
+            ${EXTERNAL_LINK_SVG}<span>Verify on MahaRERA Portal</span>
           </a>
         </div>`
       : `<div class="resale-disclaimer-box" id="drawer-resale-disclaimer" role="note">
           ${INFO_ICON_SVG}
           <div>
+            <p class="resale-disclaimer-title">Resale / Unregistered Listing — Independent Verification Required</p>
             <p>${escapeHtml(item.resaleDisclaimer || 'Resale / unregistered property. Buyers must independently verify title documents before paying any booking amount.')}</p>
             <a class="portal-verify-link" id="verify-portal-link" href="${escapeHtml(Engine.MAHARERA_PORTAL_URL)}" target="_blank" rel="noopener noreferrer">
               ${EXTERNAL_LINK_SVG}<span>Search MahaRERA Portal</span>
@@ -658,8 +689,6 @@
         </div>`;
 
     const specs = [
-      { label: item.intent === 'rent' ? 'Monthly Rent' : 'Total Price', value: priceStr },
-      { label: 'Unit Rate', value: rateStr },
       { label: item.type === 'plots' ? 'Plot Size' : 'Area & Config', value: Engine.formatAreaLabel(item) },
       { label: 'Possession', value: item.possession },
       { label: 'Ownership', value: item.ownership || 'Freehold' },
@@ -672,17 +701,29 @@
     const corridorsText = Engine.CORRIDOR_BENCHMARKS.corridors.map((c) => `${c.name} (${c.range})`).join(' · ');
 
     els.detailDrawerBody.innerHTML = `
-      <img class="drawer-hero" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" />
+      <div class="drawer-hero-wrap">
+        <img class="drawer-hero" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" />
+      </div>
+      <div class="drawer-price-bar">
+        <div>
+          <span class="drawer-price-label">${item.intent === 'rent' ? 'Monthly Rent' : 'Guide Price'}</span>
+          <span class="drawer-price-val tabular-nums">${escapeHtml(priceStr)}</span>
+        </div>
+        <span class="drawer-rate-pill tabular-nums">${escapeHtml(rateStr)}</span>
+      </div>
       ${complianceBlock}
-      <div class="spec-grid">
-        ${specs
-          .map(
-            (s) => `<div class="spec-cell">
-              <span class="spec-label">${escapeHtml(s.label)}</span>
-              <span class="spec-value tabular-nums">${escapeHtml(s.value)}</span>
-            </div>`
-          )
-          .join('')}
+      <div>
+        <h3 class="drawer-section-title">Key Property Facts</h3>
+        <div class="spec-grid">
+          ${specs
+            .map(
+              (s) => `<div class="spec-cell">
+                <span class="spec-label">${escapeHtml(s.label)}</span>
+                <span class="spec-value tabular-nums">${escapeHtml(s.value)}</span>
+              </div>`
+            )
+            .join('')}
+        </div>
       </div>
       <div class="benchmark-card">
         <p class="drawer-section-title" style="margin-bottom:0.25rem;">MIHAN Corridor Benchmarks</p>

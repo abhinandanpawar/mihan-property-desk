@@ -9,6 +9,9 @@
   <meta property="og:description" content="Search, filter, shortlist, and inquire on residential plots, apartments, villas, and commercial spaces in MIHAN, Nagpur." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://abhinandanpawar.github.io/mihan-property-desk/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,8 +22,18 @@
     <div class="container header-inner">
       <div class="header-left">
         <a class="brand-link" href="./" id="brand-reset-link">
-          <span class="brand-title">MIHAN Property Desk</span>
-          <span class="brand-subtitle">MIHAN, Nagpur · Maharashtra</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M3 20.5V9.5L10.5 4L18 9.5V20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 20.5V12.5L21 9V20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+              <path d="M2 20.5H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <rect x="8.5" y="13" width="4" height="7.5" rx="0.75" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">MIHAN Property Desk</span>
+            <span class="brand-subtitle">MIHAN, Nagpur · Maharashtra</span>
+          </span>
         </a>
         <nav class="primary-nav" aria-label="Primary Navigation">
           <button type="button" class="nav-link is-active" data-view-nav="listings" aria-current="page">Listings</button>
@@ -65,6 +78,25 @@
 
     <!-- ==================== VIEW 1: LISTINGS CATALOG ==================== -->
     <div id="view-listings" data-view-panel="listings">
+      <!-- Compact MIHAN Corridor Discovery Hero -->
+      <section class="corridor-hero" aria-label="MIHAN Nagpur property corridor overview">
+        <div class="container corridor-hero-inner">
+          <div class="corridor-hero-copy">
+            <span class="hero-kicker">
+              <span class="hero-kicker-dot" aria-hidden="true"></span>
+              MIHAN · Nagpur Verified Corridor
+            </span>
+            <h1 class="hero-headline">Discover verified plots, flats &amp; villas across MIHAN</h1>
+          </div>
+          <div class="benchmark-banner" aria-label="MIHAN corridor price benchmarks">
+            <span class="benchmark-tag">Corridor Benchmarks</span>
+            <span class="benchmark-text tabular-nums" id="corridor-benchmark-summary">
+              MIHAN Plots: ₹35.4 Lac – ₹1.38 Cr | Flats Avg: ₹4,591/sqft
+            </span>
+          </div>
+        </div>
+      </section>
+
       <!-- Sticky Search & Multi-Facet Filter Bar -->
       <section class="filter-bar" aria-label="Search and property filters">
         <div class="container filter-bar-inner">
@@ -231,18 +263,10 @@
 
       <!-- Catalog Body -->
       <div class="container catalog-body">
-        <!-- Corridor Benchmark Strip -->
-        <div class="benchmark-banner" aria-label="MIHAN corridor price benchmarks">
-          <span class="benchmark-tag">MIHAN Benchmarks</span>
-          <span class="benchmark-text tabular-nums" id="corridor-benchmark-summary">
-            MIHAN Plots: ₹35.4 Lac – ₹1.38 Cr | Flats Avg: ₹4,591/sqft
-          </span>
-        </div>
-
         <!-- Active Filter Summary Strip -->
         <div class="summary-strip">
           <div class="summary-left">
-            <h1 class="results-heading" id="results-heading" aria-live="polite">Loading MIHAN, Nagpur catalog...</h1>
+            <h2 class="results-heading" id="results-heading" aria-live="polite">Loading MIHAN, Nagpur catalog...</h2>
             <div class="chips-group" id="active-chips" aria-label="Active filters"></div>
             <button type="button" class="clear-all-btn" id="clear-all-btn" hidden>Clear All</button>
           </div>
